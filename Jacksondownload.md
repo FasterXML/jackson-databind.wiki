@@ -1,5 +1,7 @@
 # Jackson Core Databind: download
 
+> _Note: for most up to date document please refer to https://github.com/FasterXML/jackson-databind/wiki/Downloads_
+
 ## Snapshots
 
 Snapshots can be found from Sonatype Maven Snapshot repository:
