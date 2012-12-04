@@ -10,18 +10,12 @@ Snapshots can be found from Sonatype Maven Snapshot repository:
       <url>https://oss.sonatype.org/content/repositories/snapshots</url>
     </snapshotRepository>
 
-## Stable version
+## Stable versions
 
-Current stable branch is 2.1:
-
-* Latest release: 2.1.0 (08-Oct-2012)
-* [[Jar | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.1.0/jackson-databind-2.1.0.jar ]]
-
-## Previous 2.x releases
-
-* 2.0.x:
- * Latest release: 2.0.6 (05-Sep-2012)
- * [[Jar | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.0.6/jackson-databind-2.0.6.jar ]]
+* 2.1:
+ * [[2.1.2 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.1.2/jackson-databind-2.1.2.jar ]] (04-Dec-2012)
+* 2.0:
+ * [[2.0.6 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.0.6/jackson-databind-2.0.6.jar ]] (05-Sep-2012)
 
 ## Older
 
