@@ -1,15 +1,15 @@
-h1 Jackson on/off features: MapperFeature
+# Jackson on/off features: MapperFeature
 
 Jackson defines a set of per-mapper configuration, which can ONLY be defined before using `ObjectMapper` -- meaning that these settings can not be changed on-the-fly, on per-request basis.
 They configure fundamental POJO introspection details, and resulting built objects (serializers, deserializers, related) are heavily cached. If you need differing settings for these, you have to use separate `ObjectMapper` instances.
 
 Settings can be divided in couple of loose categories, as follows.
 
-h2. Annotation handling
+## Annotation handling
 
  * USE_ANNOTATIONS (default: true): whether any annotation processing is used or not -- may be useful on platforms where annotation-processing is hideously expensive
 
-h2. Introspection
+## Introspection
 
  * AUTO_DETECT_CREATORS (default: true)
  * AUTO_DETECT_FIELDS (default: true)
@@ -21,12 +21,14 @@ h2. Introspection
  * CAN_OVERRIDE_ACCESS_MODIFIERS (default: true)
  * INFER_PROPERTY_MUTATORS (default: true)
 
-h2. Name handling
+## Name handling
 
  * SORT_PROPERTIES_ALPHABETICALLY (default: false)
- * USE_WRAPPER_NAME_AS_PROPERTY_NAME (default: false) (since [[JacksonRelease22 | 2.2)
+ * USE_WRAPPER_NAME_AS_PROPERTY_NAME (default: true) (since [[JacksonRelease22 | 2.2)
+     * If enabled, mutators (field or setter used for changing POJO property value) may be inferred: that is, un-annotated, not-visible field or setter can be considered mutator if (and only if!) there is a fully visible or explicitly annotated (`@JsonProperty`) accessor (getter or field) with same logical name.
+     * Enabled by default for convenience: may be disabled if fully explicit annotations are desired.
 
-h2. Other
+## Other
 
  * USE_STATIC_TYPING (default: false)
  * DEFAULT_VIEW_INCLUSION (default: true)
