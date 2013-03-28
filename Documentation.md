@@ -2,11 +2,11 @@
 
 ## Reference manual
 
-* [DatabindAnnotations]
-* XxxFeatures:
-    * [MapperFeatures]
-    * [DeserializationFeatures]
-    * [SerializationFeatures]
+* [Databind-specific annotations](DatabindAnnotations) (beyond core annotations)
+* On/off features:
+    * [Mapper](MapperFeatures)
+    * [Deserialization](DeserializationFeatures)
+    * [Serialization](SerializationFeatures)
 
 ## Javadocs for 2.x
 
