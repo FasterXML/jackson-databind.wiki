@@ -20,13 +20,13 @@ Settings can be divided in couple of loose categories, as follows.
  * USE_GETTERS_AS_SETTERS (default: true)
  * CAN_OVERRIDE_ACCESS_MODIFIERS (default: true)
  * INFER_PROPERTY_MUTATORS (default: true)
+     * If enabled, mutators (field or setter used for changing POJO property value) may be inferred: that is, un-annotated, not-visible field or setter can be considered mutator if (and only if!) there is a fully visible or explicitly annotated (`@JsonProperty`) accessor (getter or field) with same logical name.
+     * Enabled by default for convenience: may be disabled if fully explicit annotations are desired.
 
 ## Name handling
 
  * SORT_PROPERTIES_ALPHABETICALLY (default: false)
- * USE_WRAPPER_NAME_AS_PROPERTY_NAME (default: true) (since [[JacksonRelease22 | 2.2)
-     * If enabled, mutators (field or setter used for changing POJO property value) may be inferred: that is, un-annotated, not-visible field or setter can be considered mutator if (and only if!) there is a fully visible or explicitly annotated (`@JsonProperty`) accessor (getter or field) with same logical name.
-     * Enabled by default for convenience: may be disabled if fully explicit annotations are desired.
+ * USE_WRAPPER_NAME_AS_PROPERTY_NAME (default: false) (since [[JacksonRelease22 | 2.2)
 
 ## Other
 
