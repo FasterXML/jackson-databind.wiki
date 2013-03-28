@@ -1,5 +1,13 @@
 # Jackson Core Databind: documentation
 
+## Reference manual
+
+* [DatabindAnnotations]
+* XxxFeatures:
+    * [MapperFeatures]
+    * [DeserializationFeatures]
+    * [SerializationFeatures]
+
 ## Javadocs for 2.x
 
 * [[2.1.x | http://FasterXML.github.com/jackson-databind/javadoc/2.1.0/]]
