@@ -27,7 +27,7 @@ Settings can be divided in couple of loose categories, as follows.
 ## Failure handling
 
 * FAIL_ON_UNKNOWN_PROPERTIES (default: true)
-    * Used to control whether encountering of unknown properties (one for which there is no setter; and there is no fallback "any setter" method defined using {{{@JsonAnySetter}}} annotation) should result in a {{{JsonMappingException}}} (when enabled), or just quietly ignored (when disabled)
+    * Used to control whether encountering of unknown properties (one for which there is no setter; and there is no fallback "any setter" method defined using `@JsonAnySetter` annotation) should result in a `JsonMappingException` (when enabled), or just quietly ignored (when disabled)
 * FAIL_ON_NULL_FOR_PRIMITIVES (default: false)
     * Determines whether JSON null is acceptable for Java primitive types (`int`, `boolean`, `double` etc); if set to 'false', default value is used; if 'true', a `JsonProcessingException` will be thrown.
 * FAIL_ON_NUMBERS_FOR_ENUMS (default: false)
