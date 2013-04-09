@@ -30,30 +30,29 @@ Settings can be divided in couple of loose categories, as follows.
 
 ## Datatype-specific serialization
 
-* WRITE_DATES_AS_TIMESTAMPS(default: true)
-   * Controls whether Date / Time values are to be written out as numeric (64-bit) timestamps (if true) or as Strings. If latter, format used is defined by {{{SerializationConfig.getDateFormat}}}
-* SORT_PROPERTIES_ALPHABETICALLY (default: false)
-    * Controls default ordering used for serializing POJO fields (note: does NOT apply to Maps!): if enabled, default ordering is alphabetic (similar to how {{{@JsonPropertyOrder.alphabetic=true}}} works; if disabled, default order is unspecified.
-    * Note that explicit ordering annotations on type (class) override default settings.
-* DEFAULT_VIEW_INCLUSION (default: true)
-    * Controls what is the behavior of properties that have no matching {{{JsonView}}} annotation: if set to true, they are included in all views; if false, not included in any views. This only affects [[JacksonJsonView | JSON View]] enabled processing (i.e. when Serialization View is specified)
-* WRITE_BIGDECIMAL_AS_PLAIN (default: false) (since Jackson 2.2)
-    * If enabled, will prevent use of scientific notation (use of 'e' in value to normalize scale of mantisaa); if disabled, will use scientific notation when necessary.
+* WRITE_DATES_AS_TIMESTAMPS (default: true)
+   * Controls whether Date / Time values are to be written out as numeric (64-bit) timestamps (if true) or as Strings. If latter, format used is defined by `SerializationConfig.getDateFormat`
+* WRITE_DATE_KEYS_AS_TIMESTAMPS (default: false)
+    * Feature that determines whether `java.util.Date`s (and sub-types) used as `java.util.Map` keys are serialized as timestamps or not. If not, will be serialized as textual (ISO-8601) values.
 * WRITE_CHAR_ARRAYS_AS_JSON_ARRAYS (default: false)
-    * Controls how basic {{{char[]}}} values are serialized: if enabled, they will be serialized as full JSON Arrays, with JSON Strings (of length 1 character) as elements; if disabled (which is the default) as a single JSON String consisting of all characters of the array.
+    * Controls how basic `char[]` values are serialized: if enabled, they will be serialized as full JSON Arrays, with JSON Strings (of length 1 character) as elements; if disabled (which is the default) as a single JSON String consisting of all characters of the array.
 * WRITE_ENUMS_USING_TO_STRING (default: false)
     * Determines which method is used to determine expected serialization of an Enum (when serialized as String): if false (default), use `Enum.name()`; if true, `Enum.toString()`.
 * WRITE_ENUMS_USING_INDEX (default: false)
-    * Determines whether Enums are to be serialized as integers (true), or Strings (false): if integers, {{{Enum.ordinal()}}} value is used as serialization.
+    * Determines whether Enums are to be serialized as integers (true), or Strings (false): if integers, `Enum.ordinal()` value is used as serialization.
 * WRITE_NULL_MAP_VALUES (default: true)
     * Determines whether Map entries with value null are serialized or not.
 * WRITE_EMPTY_JSON_ARRAYS (default: true) 
     * Allows suppressing serialization of empty Collections/arrays. 
 * WRITE_SINGLE_ELEM_ARRAYS_UNWRAPPED (default: true)
     * Feature to change handling of single-element Arrays, `java.util.Collection`s, so that such arrays/collections are serialized as "unwrapped" elements, not as JSON Arrays.
+* WRITE_BIGDECIMAL_AS_PLAIN (default: false) (since Jackson 2.2)
+    * If enabled, will prevent use of scientific notation (use of 'e' in value to normalize scale of mantisaa); if disabled, will use scientific notation when necessary.
+* ORDER_MAP_ENTRIES_BY_KEYS (default: false)
+    * Feature that determines whether `java.util.Map` entries are first sorted by key before serialization or not: if enabled, additional sorting step is performed if necessary (not necessary for `java.util.SortedMap`s), if disabled, no additional sorting is needed.
 
 ## Other
 
-* EAGER_SERIALIZER_FETCH (default: true)
+* EAGER_SERIALIZER_FETCH (default: true) (since Jackson 2.1)
     * Feature that determines whether `ObjectWriter` should try to eagerly fetch necessary `JsonSerializer` when possible. This improves performance in cases where similarly configured `ObjectWriter` instance is used multiple times; and should not significantly affect single-use cases.
     * There should not be any need to normally disable this feature: only consider that if there are actual perceived problems.
