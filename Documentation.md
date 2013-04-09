@@ -4,9 +4,9 @@
 
 * [Databind-specific annotations](DatabindAnnotations) (beyond core annotations)
 * On/off features:
-    * [Mapper](MapperFeatures)
-    * [Deserialization](DeserializationFeatures)
-    * [Serialization](SerializationFeatures)
+    * [Mapper](Mapper-Features)
+    * [Deserialization](Deserialization-Features)
+    * [Serialization](Serialization-Features)
 
 ## Javadocs for 2.x
 
