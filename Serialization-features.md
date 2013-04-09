@@ -48,6 +48,8 @@ Settings can be divided in couple of loose categories, as follows.
     * Feature to change handling of single-element Arrays, `java.util.Collection`s, so that such arrays/collections are serialized as "unwrapped" elements, not as JSON Arrays.
 * WRITE_BIGDECIMAL_AS_PLAIN (default: false) (since Jackson 2.2)
     * If enabled, will prevent use of scientific notation (use of 'e' in value to normalize scale of mantisaa); if disabled, will use scientific notation when necessary.
+* WRITE_DATE_TIMESTAMPS_AS_NANOSECONDS (default: false) (since Jackson 2.2)
+    * Feature that controls whether numeric timestamp values are expected to be written using nanosecond timestamps (enabled) or not (disabled); if disabled, standard millisecond timestamps are assumed.
 * ORDER_MAP_ENTRIES_BY_KEYS (default: false)
     * Feature that determines whether `java.util.Map` entries are first sorted by key before serialization or not: if enabled, additional sorting step is performed if necessary (not necessary for `java.util.SortedMap`s), if disabled, no additional sorting is needed.
 
