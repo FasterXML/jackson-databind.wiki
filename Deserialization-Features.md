@@ -23,13 +23,13 @@ Settings can be divided in couple of loose categories, as follows.
 
 ## Failure handling
 
-* FAIL_ON_UNKNOWN_PROPERTIES (default: true) (since [[JacksonRelease12 | 1.2]])
+* FAIL_ON_UNKNOWN_PROPERTIES (default: true)
     * Used to control whether encountering of unknown properties (one for which there is no setter; and there is no fallback "any setter" method defined using {{{@JsonAnySetter}}} annotation) should result in a {{{JsonMappingException}}} (when enabled), or just quietly ignored (when disabled)
-* FAIL_ON_NULL_FOR_PRIMITIVES (default: false) (since [[JacksonRelease17 | 1.7]])
+* FAIL_ON_NULL_FOR_PRIMITIVES (default: false)
     * Determines whether JSON null is acceptable for Java primitive types (`int`, `boolean`, `double` etc); if set to 'false', default value is used; if 'true', a `JsonProcessingException` will be thrown.
-* FAIL_ON_NUMBERS_FOR_ENUMS (default: false) (since [[JacksonRelease17 | 1.7]])
+* FAIL_ON_NUMBERS_FOR_ENUMS (default: false)
     * Determines whether JSON integer numbers (0, 1, 2, ...) can be deserialized into Java Enum types; if set to 'false', this is legal and value is used to deserialize value that matches Enum.ordinal(); if 'true', trying to deserialize JSON number into Enum throws a `JsonProcessingException`
-* FAIL_ON_INVALID_SUBTYPE (default: true) (since [[JacksonRelease22 | 2.2])
+* FAIL_ON_INVALID_SUBTYPE (default: true) (since Jackson 2.2)
     * Determines what happens when type information for polymorphic types (see `@JsonTypeInfo`) is either missing or invalid (unmappable); if enabled, exception is thrown; if disabled, null reference is used instead (as type can not be determined).
 
 ## Structural conversions
