@@ -10,6 +10,7 @@
 
 ## Javadocs for 2.x
 
+* [[2.2.x | http://FasterXML.github.com/jackson-databind/javadoc/2.2.0/]]
 * [[2.1.x | http://FasterXML.github.com/jackson-databind/javadoc/2.1.0/]]
 * [[2.0.x | http://FasterXML.github.com/jackson-databind/javadoc/2.0.6/]]
 
