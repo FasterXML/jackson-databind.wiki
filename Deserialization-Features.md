@@ -37,6 +37,8 @@ Settings can be divided in couple of loose categories, as follows.
     * Determines whether JSON integer numbers (0, 1, 2, ...) can be deserialized into Java Enum types; if set to 'false', this is legal and value is used to deserialize value that matches Enum.ordinal(); if 'true', trying to deserialize JSON number into Enum throws a `JsonProcessingException`
 * FAIL_ON_INVALID_SUBTYPE (default: true) (since Jackson 2.2)
     * Determines what happens when type information for polymorphic types (see `@JsonTypeInfo`) is either missing or invalid (unmappable); if enabled, exception is thrown; if disabled, null reference is used instead (as type can not be determined).
+* FAIL_ON_READING_DUP_TREE_KEY (default: false) (since Jackson 2.3)
+    * Determines what happens when incoming JSON has duplicate property names, when parsing as JSON Trees (`JsonNode`): if enabled, an exception is thrown; if false, no exception thrown and the last value is used.
 
 ## Structural conversions
 
