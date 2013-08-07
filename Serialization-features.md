@@ -58,3 +58,6 @@ Settings can be divided in couple of loose categories, as follows.
 * EAGER_SERIALIZER_FETCH (default: true) (since Jackson 2.1)
     * Feature that determines whether `ObjectWriter` should try to eagerly fetch necessary `JsonSerializer` when possible. This improves performance in cases where similarly configured `ObjectWriter` instance is used multiple times; and should not significantly affect single-use cases.
     * There should not be any need to normally disable this feature: only consider that if there are actual perceived problems.
+* USE_EQUALITY_FOR_OBJECT_ID (default: false) (since Jackson 2.3)
+    * Feature that determines whether Object Identity is compared using true JVM-level identity of Object (false); or, `equals()` method.
+    * Setting this to `true` (to use `equals()`) is sometimes useful when dealing with Database-bound objects with ORM libraries like Hibernate.
