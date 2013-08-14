@@ -44,7 +44,7 @@ Settings can be divided in couple of loose categories, as follows.
     * Determines whether Map entries with value null are serialized or not.
 * WRITE_EMPTY_JSON_ARRAYS (default: true) 
     * Allows suppressing serialization of empty Collections/arrays. 
-* WRITE_SINGLE_ELEM_ARRAYS_UNWRAPPED (default: true)
+* WRITE_SINGLE_ELEM_ARRAYS_UNWRAPPED (default: false)
     * Feature to change handling of single-element Arrays, `java.util.Collection`s, so that such arrays/collections are serialized as "unwrapped" elements, not as JSON Arrays.
 * WRITE_BIGDECIMAL_AS_PLAIN (default: false) (since Jackson 2.2)
     * If enabled, will prevent use of scientific notation (use of 'e' in value to normalize scale of mantisaa); if disabled, will use scientific notation when necessary.
