@@ -8,8 +8,10 @@ Settings can be divided in couple of loose categories, as follows.
 
 * WRAP_ROOT_VALUE (default: false)
     * When enabled, will wrap output in a single-property JSON Object. Name of wrapper property is based on class name of the serialized instance (or value type if static typing used or root type specified); or, if using JAXB annotations, name from `@XmlRootElement`.
+    * `XML`-specific: for XML module, this setting does NOT have effect, since XML ALWAYS requires separate root element.
 * INDENT_OUTPUT (default: false)
     * Controls whether output is indented using the default indentation ("pretty-printing") mechanism (2-space, platform linefeeds) or not.
+    * NOTE: not all data formats support indentation: binary formats do not have the concept (they are not human-readable); and `CSV` has flat structure and can not be "prettified"
 
 ## Error handling
 
