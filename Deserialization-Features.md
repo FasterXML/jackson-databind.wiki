@@ -1,7 +1,15 @@
 # Jackson on/off features: DeserializationFeature
 
-Jackson defines a set of features that relate to deserialization (reading JSON into Java Objects), and that can be changed on per-call basis, by using `ObjectReader`.
-You can also change defaults for `ObjectMapper`, to be used as the base for all `ObjectReader` instances.
+Jackson defines a set of features that relate to deserialization (reading JSON into Java Objects), and that can be changed on per-call basis, by using `ObjectReader`; for example:
+
+    final ObjectReader r = objectMapper.reader(MyType.class);
+    // enable one feature, disable another
+    MyType value = r
+      .with(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS)
+      .without(DeserializationFeature.WRAP_EXCEPTIONS)
+      .readValue(source);
+
+You can also change defaults for `ObjectMapper`, to be used as the base for all `ObjectReader` instances, using `enable(feature)`, `disable(feature)` and `configure(feature, state)` methods.
 
 Settings can be divided in couple of loose categories, as follows.
 
