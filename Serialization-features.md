@@ -1,6 +1,15 @@
 # Jackson on/off features: SerializationFeature
 
-Jackson defines a set of features that relate to seserialization (writing Java objects as JSON), and that can be changed on per-call basis (by using `ObjectWriter`).
+Jackson defines a set of features that relate to seserialization (writing Java objects as JSON), and that can be changed on per-call basis (by using `ObjectWriter`). For example:
+
+    final ObjectWriter w = objectMapper.writer();
+    // enable one feature, disable another
+    byte[] json = w
+      .with(SerializationFeature.INDENT_OUTPUT)
+      .without(FAIL_ON_EMPTY_BEANS.WRAP_EXCEPTIONS)
+      .writeValueAsBytes(value);
+
+You can also change defaults for `ObjectMapper`, to be used as the base for all `ObjectWriter` instances, using `enable(feature)`, `disable(feature)` and `configure(feature, state)` methods.
 
 Settings can be divided in couple of loose categories, as follows.
 
