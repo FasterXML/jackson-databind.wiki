@@ -27,6 +27,14 @@ Settings can be divided in couple of loose categories, as follows.
     * Feature that specifies whether context provided `java.util.TimeZone` `SerializerProvider#getTimeZone()} should be used to adjust Date/Time values on deserialization, even if value itself contains timezone information.
     * If enabled, contextual `TimeZone` will essentially override any other `TimeZone` information; if disabled, it will only be used if value itself does not contain any TimeZone information.
 
+## Structural conversions
+
+* ACCEPT_SINGLE_VALUE_AS_ARRAY (default: false)
+    * Allows auto-conversion from non-JSON-array values to single-element arrays and Collections (adding implicit "array wrapper"): this is sometimes necessary for interoperability, as some libraries and frameworks omit JSON arrays when serializing single-element arrays.
+* UNWRAP_ROOT_VALUE (default: false)
+    * Feature to allow "unwrapping" root-level JSON value, to match setting of `SerializationFeature#WRAP_ROOT_VALUE` used for serialization.
+    * Will verify that the root JSON value is a JSON Object, and that it has a single property with expected root name. If not, a `JsonMappingException` is thrown; otherwise value of the wrapped property will be deserialized as if it was the root value.
+
 ## Failure handling
 
 * FAIL_ON_UNKNOWN_PROPERTIES (default: true)
@@ -40,10 +48,3 @@ Settings can be divided in couple of loose categories, as follows.
 * FAIL_ON_READING_DUP_TREE_KEY (default: false) (since Jackson 2.3)
     * Determines what happens when incoming JSON has duplicate property names, when parsing as JSON Trees (`JsonNode`): if enabled, an exception is thrown; if false, no exception thrown and the last value is used.
 
-## Structural conversions
-
-* ACCEPT_SINGLE_VALUE_AS_ARRAY (default: false)
-    * Allows auto-conversion from non-JSON-array values to single-element arrays and Collections (adding implicit "array wrapper"): this is sometimes necessary for interoperability, as some libraries and frameworks omit JSON arrays when serializing single-element arrays.
-* UNWRAP_ROOT_VALUE (default: false)
-    * Feature to allow "unwrapping" root-level JSON value, to match setting of `SerializationFeature#WRAP_ROOT_VALUE` used for serialization.
-    * Will verify that the root JSON value is a JSON Object, and that it has a single property with expected root name. If not, a `JsonMappingException` is thrown; otherwise value of the wrapped property will be deserialized as if it was the root value.
