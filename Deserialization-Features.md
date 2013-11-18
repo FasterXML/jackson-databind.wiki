@@ -5,9 +5,9 @@ You can also change defaults for `ObjectMapper`, to be used as the base for all 
 
 Settings can be divided in couple of loose categories, as follows.
 
-## Value conversions
+## Type conversions
 
-* USE_BIG_DECIMAL_FOR_FLOATS (default: false)
+* **USE_BIG_DECIMAL_FOR_FLOATS** (default: false)
     * Controls whether `java.math.BigDecimal` is used for deserializing JSON floating point numbers, when resulting type is a generic type `java.lang.Object`) or generic number type (`java.lang.Number`); if disabled type will be `java.lang.Double`.
     * Does not affect explicit type (i.e. if expected result type is `java.lang.Double` or such)
 * USE_BIG_INTEGER_FOR_INTS (default: false)
@@ -16,6 +16,17 @@ Settings can be divided in couple of loose categories, as follows.
     * Determines whether to bind JSON Arrays as `java.util.Lists` or `Object[]` instances, when binding to nominal type of `java.lang.Object`: if disabled, as `java.util.List`, if enabled as `Object[]`.
 * READ_ENUMS_USING_TO_STRING (default: false)
     * Determines which method is used to determine expected serialization of an Enum: if false (default), use `Enum.name()`; if true, `Enum.toString()`.
+
+## Structural conversions
+
+* ACCEPT_SINGLE_VALUE_AS_ARRAY (default: false)
+    * Allows auto-conversion from non-JSON-array values to single-element arrays and Collections (adding implicit "array wrapper"): this is sometimes necessary for interoperability, as some libraries and frameworks omit JSON arrays when serializing single-element arrays.
+* UNWRAP_ROOT_VALUE (default: false)
+    * Feature to allow "unwrapping" root-level JSON value, to match setting of `SerializationFeature#WRAP_ROOT_VALUE` used for serialization.
+    * Will verify that the root JSON value is a JSON Object, and that it has a single property with expected root name. If not, a `JsonMappingException` is thrown; otherwise value of the wrapped property will be deserialized as if it was the root value.
+
+## Value conversions
+
 * ACCEPT_EMPTY_STRING_AS_NULL_OBJECT (default: false)
     * Determines whether empty JSON String value is accepted as null value for regular POJOs ("beans") with data-binding: this can be useful when dealing endpoints written in a language that has loose typing and may represent missing objects as Empty Strings.
 * READ_UNKNOWN_ENUM_VALUES_AS_NULL (default: false)
@@ -27,14 +38,6 @@ Settings can be divided in couple of loose categories, as follows.
     * Feature that specifies whether context provided `java.util.TimeZone` `SerializerProvider#getTimeZone()} should be used to adjust Date/Time values on deserialization, even if value itself contains timezone information.
     * If enabled, contextual `TimeZone` will essentially override any other `TimeZone` information; if disabled, it will only be used if value itself does not contain any TimeZone information.
 
-## Structural conversions
-
-* ACCEPT_SINGLE_VALUE_AS_ARRAY (default: false)
-    * Allows auto-conversion from non-JSON-array values to single-element arrays and Collections (adding implicit "array wrapper"): this is sometimes necessary for interoperability, as some libraries and frameworks omit JSON arrays when serializing single-element arrays.
-* UNWRAP_ROOT_VALUE (default: false)
-    * Feature to allow "unwrapping" root-level JSON value, to match setting of `SerializationFeature#WRAP_ROOT_VALUE` used for serialization.
-    * Will verify that the root JSON value is a JSON Object, and that it has a single property with expected root name. If not, a `JsonMappingException` is thrown; otherwise value of the wrapped property will be deserialized as if it was the root value.
-
 ## Failure handling
 
 * FAIL_ON_UNKNOWN_PROPERTIES (default: true)
@@ -43,8 +46,18 @@ Settings can be divided in couple of loose categories, as follows.
     * Determines whether JSON null is acceptable for Java primitive types (`int`, `boolean`, `double` etc); if set to 'false', default value is used; if 'true', a `JsonProcessingException` will be thrown.
 * FAIL_ON_NUMBERS_FOR_ENUMS (default: false)
     * Determines whether JSON integer numbers (0, 1, 2, ...) can be deserialized into Java Enum types; if set to 'false', this is legal and value is used to deserialize value that matches Enum.ordinal(); if 'true', trying to deserialize JSON number into Enum throws a `JsonProcessingException`
-* FAIL_ON_INVALID_SUBTYPE (default: true) (since Jackson 2.2)
+* FAIL_ON_INVALID_SUBTYPE (default: true) (since [Jackson 2.2](JacksonRelease22))
     * Determines what happens when type information for polymorphic types (see `@JsonTypeInfo`) is either missing or invalid (unmappable); if enabled, exception is thrown; if disabled, null reference is used instead (as type can not be determined).
-* FAIL_ON_READING_DUP_TREE_KEY (default: false) (since Jackson 2.3)
+* FAIL_ON_READING_DUP_TREE_KEY (default: false) (since [Jackson 2.3](JacksonRelease23))
     * Determines what happens when incoming JSON has duplicate property names, when parsing as JSON Trees (`JsonNode`): if enabled, an exception is thrown; if false, no exception thrown and the last value is used.
+* FAIL_ON_IGNORED_PROPERTIES (default: false) (since [Jackson 2.3](JacksonRelease23))
+    * Determines what happens if an explicitly ignored property is encountered during deserialization; if true, a `JsonMappingException` will be thrown; if false, it will quietly skipped.
+* WRAP_EXCEPTIONS (default:true)
+    * Determines whether Jackson is to catch `Exception`s other than `IOException` and its own exception types, to add more information on location and path to property.
+    * If disabled, exceptions like `IllegalArgumentException` are passed as-is; if enabled, they will be caught and re-thrown as a Jackson exception (`JsonMappingException` or its subtype)
 
+## Other
+
+* EAGER_DESERIALIZER_FETCH (default: true):
+    * Determines whether `ObjectReader` should try to fetch `JsonDeserializer` to use when constructed and given type information to locate it.
+    * The benefit of enabling this feature is that if `ObjectReader` is used more than once, lookup only occurs once; if disabled, lookup needs to be performed every time a deserialization (via `readValue()`) is called.
