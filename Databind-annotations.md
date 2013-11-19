@@ -13,9 +13,19 @@ These are used for more fine-grained definition of handlers.
 ## Deserialization (reading JSON)
 
 * `@JsonDeserialize` (_method, field_) can be used to denote:
-    * Explicit deserializer to use, with `using(JsonDeserializer)` property
+    * Explicit deserializer to use, with:
+        * `using(JsonDeserializer)` property for values
+        * `contentUsing(JsonDeserializer)` for values of structured types (elements of `arrays` and `java.util.Collection`s, values of `java.util.Map`s)
+        * `keyUsing(JsonDeserializer)` for keys of `java.util.Map`s
     * Explicit types to use with `as(JsonSerializer)` property (must be compatible with declared type, i.e. subtype)
      * Similarly `keyAs()` and `contentAs()` for specifying key type for Maps, content type for Collections, arrays.
+* `@JsonNaming` (_Class_) is used to indicate `PropertyNamingStrategy` to use for annotated type
+    * Note that `databind` module includes implementation of two alternate naming strategies:
+        * `PropertyNamingStrategy.LowerCaseWithUnderScoresStrategy`: supports "C-style" naming, like `first_name` (instead of Java "firstName")
+        * `PropertyNamingStrategy.PascalCaseStrategy`: supports names like "FirstName"
+* `@JsonPOJOBuilder` (_Class_) is used to configure so-called `Builder` objects; builders can be specified using `@JsonDeserialize.builder` property
+* `@JsonValueInstantiator` (_Class_) is used to specify custom `ValueInstantiator` to use for annotated type
+    * Use of `ValueInstantiator` is an advanced topic.
 
 ## Polymorphic type handling
 
