@@ -6,16 +6,18 @@ These are used for more fine-grained definition of handlers.
 ## Serialization (writing JSON)
 
 * **@JsonSerialize** (method, field) can be used to denote:
-    * Explicit serializer (of type `JsonSerializer`) to use with
-        * `using` for property value
-        * `keyUsing` for keys of `java.util.Map`s
-        * `contentUsing` for values of structured values (elements of arrays, `java.util.Collection`s, values of `java.util.Map`s)
-        * `nullUsing` when serializing Java `null` values for annotated property (**NEW** with 2.3)
-    * Explicit type to use (instead of actual run time type; must be compatible with run time type, i.e. super-type) with
+    * Explicit serializer (of type `JsonSerializer`) to use, with following properties:
+        * `using` for value of property itself
+        * `keyUsing` for keys of `java.util.Map` valued properties
+        * `contentUsing` for contents of structured values (elements of arrays, `java.util.Collection`s, values of `java.util.Map`s)
+        * `nullUsing` when serializing Java `null` valued properties (**NEW** with 2.3)
+    * Explicit type to use (instead of actual run time type) with
         * `as` for property value
         * `keyAs` for `java.util.Map` keys
         * `contentAs` for elements/values of structured types
-    * Whether static or dynamic typing (default: typing) is to be used: `typing`
+        * NOTE: type used must be compatible with nominal type (a super type)
+    * Whether static or dynamic typing (default: static typing) is to be used: `typing` property
+        * Allowed values are `DYNAMIC` (for dynamic runtime type), `STATIC` (to use declared, "nominal" type) or `DEFAULT_TYPING` to use defaults for `ObjectMapper`
     * Converter object (of type `Converter`) to use
         * `converter` for property value itself, or
         * `contentConverter` for values of structured types (elements of array, `java.util.Collection`s; values of `java.util.Map`s)
