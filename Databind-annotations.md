@@ -5,7 +5,7 @@ These are used for more fine-grained definition of handlers.
 
 ## Serialization (writing JSON)
 
-* `@JsonSerialize` (method, field) can be used to denote:
+* **@JsonSerialize** (method, field) can be used to denote:
     * Explicit serializer to use, with `using(JsonSerializer)` property
     * Explicit type to use (instead of actual run time type), with `as(JsonSerializer)` property (must be compatible with run time type, i.e. super-type)
     * Which bean properties to include (based on kind of value they have) with `include()` property: by default all properties are included, but can omit null-valued properties or properties with "default" value (value assigned by default bean constructor)
