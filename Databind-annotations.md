@@ -6,13 +6,23 @@ These are used for more fine-grained definition of handlers.
 ## Serialization (writing JSON)
 
 * **@JsonSerialize** (method, field) can be used to denote:
-    * Explicit serializer to use, with `using(JsonSerializer)` property
-    * Explicit type to use (instead of actual run time type), with `as(JsonSerializer)` property (must be compatible with run time type, i.e. super-type)
-    * Which bean properties to include (based on kind of value they have) with `include()` property: by default all properties are included, but can omit null-valued properties or properties with "default" value (value assigned by default bean constructor)
+    * Explicit serializer (of type `JsonSerializer`) to use with
+        * `using` for property value
+        * `keyUsing` for keys of `java.util.Map`s
+        * `contentUsing` for values of structured values (elements of arrays, `java.util.Collection`s, values of `java.util.Map`s)
+        * `nullUsing` when serializing Java `null` values for annotated property (**NEW** with 2.3)
+    * Explicit type to use (instead of actual run time type; must be compatible with run time type, i.e. super-type) with
+        * `as` for property value
+        * `keyAs` for `java.util.Map` keys
+        * `contentAs` for elements/values of structured types
+    * Whether static or dynamic typing (default: typing) is to be used: `typing`
+    * Converter object (of type `Converter`) to use
+        * `converter` for property value itself, or
+        * `contentConverter` for values of structured types (elements of array, `java.util.Collection`s; values of `java.util.Map`s)
 
 ## Deserialization (reading JSON)
 
-* `@JsonDeserialize` (_method, field_) can be used to denote:
+* **@JsonDeserialize** (_method, field_) can be used to denote:
     * Explicit deserializer to use:
         * `using` for values (scalars or structured)
         * `contentUsing` for values of structured types (elements of `arrays` and `java.util.Collection`s, values of `java.util.Map`s)
@@ -24,20 +34,20 @@ These are used for more fine-grained definition of handlers.
     * Converter object (of type `Converter`) to use
         * `converter` for property value itself, or
         * `contentConverter` for values of structured types (elements of array, `java.util.Collection`s; values of `java.util.Map`s)
-* `@JsonNaming` (_Class_) is used to indicate `PropertyNamingStrategy` to use for annotated type
+* **@JsonNaming** (_Class_) is used to indicate `PropertyNamingStrategy` to use for annotated type
     * Note that `databind` module includes implementation of two alternate naming strategies:
         * `PropertyNamingStrategy.LowerCaseWithUnderScoresStrategy`: supports "C-style" naming, like `first_name` (instead of Java "firstName")
         * `PropertyNamingStrategy.PascalCaseStrategy`: supports names like "FirstName"
-* `@JsonPOJOBuilder` (_Class_) is used to configure so-called `Builder` objects; builders can be specified using `@JsonDeserialize.builder` property
-* `@JsonValueInstantiator` (_Class_) is used to specify custom `ValueInstantiator` to use for annotated type
+* **@JsonPOJOBuilder** (_Class_) is used to configure so-called `Builder` objects; builders can be specified using `@JsonDeserialize.builder` property
+* **@JsonValueInstantiator** (_Class_) is used to specify custom `ValueInstantiator` to use for annotated type
     * Use of `ValueInstantiator` is an advanced topic.
 
 ## Polymorphic type handling
 
 Following annotations work together with standard `@JsonTypeInfo` annotation defined by core annotations package.
 
-* `@JsonTypeResolver` (_class_) can be used to plug in a custom type information handler, to replace default one (for specific class)
-* `@JsonTypeIdResolver` (_class_) can be used to replace standard type id converter (type to/from JSON String) with a custom version; for example, to create more convenient handler for using logical type names.
+* **@JsonTypeResolver** (_class_) can be used to plug in a custom type information handler, to replace default one (for specific class)
+* **@JsonTypeIdResolver** (_class_) can be used to replace standard type id converter (type to/from JSON String) with a custom version; for example, to create more convenient handler for using logical type names.
 
 ## See also
 
