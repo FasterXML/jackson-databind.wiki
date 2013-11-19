@@ -2,7 +2,7 @@
 
 ## Reference manual
 
-* [Databind-specific annotations](DatabindAnnotations) (beyond core annotations)
+* [Databind-specific annotations](Jackson-Annotations) (beyond core annotations)
 * On/off features:
     * [Mapper](Mapper-Features)
     * [Deserialization](Deserialization-Features)
