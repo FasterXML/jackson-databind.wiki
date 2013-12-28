@@ -9,15 +9,31 @@ If so, they may want to repackage artifacts to reflect their choice of license t
 
 ## Documentation
 
-* [[Documentation]]
+### Reference manual
+
+* [Databind-specific annotations](Databind-Annotations) (beyond core annotations)
+* On/off features:
+    * [Mapper](Mapper-Features)
+    * [Deserialization](Deserialization-Features)
+    * [Serialization](Serialization-Features)
 
 ### Javadocs
 
-Older Javadocs:
+* [[2.3.x | http://FasterXML.github.com/jackson-databind/javadoc/2.3.0/]]
+* [[2.2.x | http://FasterXML.github.com/jackson-databind/javadoc/2.2.0/]]
+* [[2.1.x | http://FasterXML.github.com/jackson-databind/javadoc/2.1.0/]]
+* [[2.0.x | http://FasterXML.github.com/jackson-databind/javadoc/2.0.6/]]
 
-* See [[1.x Javadocs | http://wiki.fasterxml.com/JacksonJavaDocs]] page.
+Older [[1.x Javadocs | http://wiki.fasterxml.com/JacksonJavaDocs]].
+
+## External
+
+* [FasterXML Jackson Wiki](http://wiki.fasterxml.com/JacksonHome) has documentation for all Jackson 1.x modules (much of which is still relevant for 2.x as well)
+* [CowTalk Blog](http://cowtowncoder.com/blog/blog.html) has many Jackson-related entries
 
 ## Download
+
+The most convenient method for using Jackson is to use Maven repositories and build/deploy system that can access versions there. But here are quick links to publish directories for cases where manual jar installation is necessary.
 
 ### Stable versions
 
