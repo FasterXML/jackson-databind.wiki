@@ -1,13 +1,5 @@
 # Jackson Core Databind: documentation
 
-## Reference manual
-
-* [Databind-specific annotations](Databind-Annotations) (beyond core annotations)
-* On/off features:
-    * [Mapper](Mapper-Features)
-    * [Deserialization](Deserialization-Features)
-    * [Serialization](Serialization-Features)
-
 ## Javadocs for 2.x
 
 * [[2.3.x | http://FasterXML.github.com/jackson-databind/javadoc/2.3.0/]]
