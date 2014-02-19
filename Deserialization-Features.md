@@ -32,6 +32,8 @@ Settings can be divided in couple of loose categories, as follows.
 * **UNWRAP_ROOT_VALUE** (default: false)
     * Feature to allow "unwrapping" root-level JSON value, to match setting of `SerializationFeature#WRAP_ROOT_VALUE` used for serialization.
     * Will verify that the root JSON value is a JSON Object, and that it has a single property with expected root name. If not, a `JsonMappingException` is thrown; otherwise value of the wrapped property will be deserialized as if it was the root value.
+* **UNWRAP_SINGLE_VALUE_ARRAYS** (default: false)
+    * Since v2.4 : Allows auto-conversion from single-element arrays to non-JSON-array values : this is similar to the ACCEPT_SINGLE_VALUE_AS_ARRAY feature but works in the opposite manner (i.e. if you have a bound property that is not an array or collection, a single value array in JSON would be acceptable to bind to that property).  If the JSON value contains more than one element in the array, deserialization will still fail.
 
 ## Value conversions
 
