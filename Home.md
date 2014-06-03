@@ -5,7 +5,7 @@
 Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LICENSE-2.0.txt) like all official Jackson components.
 
 FasterXML also explicitly allows users to alternatively license component under [Lesser GPL (LGPL) 2.1](http://www.gnu.org/copyleft/lesser.html) up to and including version 2.2.
-If so, they may want to repackage artifacts to reflect their choice of license to use.
+If so, they may want to repackage artifacts to reflect their choice of license to use
 
 ## Documentation
 
@@ -19,9 +19,10 @@ If so, they may want to repackage artifacts to reflect their choice of license t
 
 ### Javadocs
 
-* [[2.3.x | http://FasterXML.github.com/jackson-databind/javadoc/2.3.0/]]
-* [[2.2.x | http://FasterXML.github.com/jackson-databind/javadoc/2.2.0/]]
-* [[2.1.x | http://FasterXML.github.com/jackson-databind/javadoc/2.1.0/]]
+* [[2.4 | http://FasterXML.github.com/jackson-databind/javadoc/2.4.0/]]
+* [[2.3 | http://FasterXML.github.com/jackson-databind/javadoc/2.3.0/]]
+* [[2.2 | http://FasterXML.github.com/jackson-databind/javadoc/2.2.0/]]
+* [[2.1 | http://FasterXML.github.com/jackson-databind/javadoc/2.1.0/]]
 * [[2.0.x | http://FasterXML.github.com/jackson-databind/javadoc/2.0.6/]]
 
 Older [[1.x Javadocs | http://wiki.fasterxml.com/JacksonJavaDocs]].
