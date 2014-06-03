@@ -19,7 +19,7 @@ If so, they may want to repackage artifacts to reflect their choice of license t
 
 ### Javadocs
 
-* [[2.4 | http://FasterXML.github.com/jackson-databind/javadoc/2.4.0/]]
+* [[2.4 | http://FasterXML.github.com/jackson-databind/javadoc/2.4/]]
 * [[2.3 | http://FasterXML.github.com/jackson-databind/javadoc/2.3.0/]]
 * [[2.2 | http://FasterXML.github.com/jackson-databind/javadoc/2.2.0/]]
 * [[2.1 | http://FasterXML.github.com/jackson-databind/javadoc/2.1.0/]]
