@@ -38,11 +38,13 @@ The most convenient method for using Jackson is to use Maven repositories and bu
 
 ### Stable versions
 
-* [[2.4.0 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.4.0/jackson-databind-2.4.0.jar ]] (02-Jun-2014)
-* [[2.3.3 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.3.3/jackson-databind-2.3.3.jar ]] (10-Apr-2014)
-* [[2.2.3 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.2.3/jackson-databind-2.2.3.jar ]] (23-Aug-2013)
-* [[2.1.5 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.1.5/jackson-databind-2.1.5.jar ]] (02-May-2013)
-* [[2.0.6 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.0.6/jackson-databind-2.0.6.jar ]] (05-Sep-2012)
+Note: designation in parenthesis indicates whether new patch releases may be issued for branch -- typically we try to keep 2 open branches.
+
+* [[2.4.0 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.4.0/jackson-databind-2.4.0.jar ]] (02-Jun-2014) (open)
+* [[2.3.3 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.3.3/jackson-databind-2.3.3.jar ]] (10-Apr-2014) (open)
+* [[2.2.4 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.2.4/jackson-databind-2.2.4.jar ]] (10-Jun-2014) (closed)
+* [[2.1.5 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.1.5/jackson-databind-2.1.5.jar ]] (02-May-2013) (closed)
+* [[2.0.6 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.0.6/jackson-databind-2.0.6.jar ]] (05-Sep-2012) (closed)
 
 ### Older
 
