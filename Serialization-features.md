@@ -31,7 +31,7 @@ Settings can be divided in couple of loose categories, as follows.
     * Controls whether exception is thrown if no serializer is found for a type (Class); and type has neither getters nor recognized annotations (ones configured `AnnotationIntrospector` recognizes, including JAXB Annotations if JAXB introspector used).
 * **WRAP_EXCEPTIONS** (default: true)
     * Feature that determines whether Jackson code should catch and wrap `Exception`s (but never `Error`s) to add additional information about location (within input) of problem or not.
-    * If enabled, most exceptions will be caught and re-thrown (exception specifically being that`java.io.IOException`s may be passed as-is, since they are declared as throwable); this can beconvenient both in that all exceptions will be checked and declared, and so there is more contextual information. However, sometimes calling application may just want "raw" unchecked exceptions passed as is.
+    * If enabled, most exceptions will be caught and re-thrown (exception specifically being that`java.io.IOException`s may be passed as-is, since they are declared as throwable); this can be convenient both in that all exceptions will be checked and declared, and so there is more contextual information. However, sometimes calling application may just want "raw" unchecked exceptions passed as is.
 
 ## Output life-cycle features
 
