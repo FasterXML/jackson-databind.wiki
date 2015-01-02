@@ -19,6 +19,7 @@ If so, they may want to repackage artifacts to reflect their choice of license t
 
 ### Javadocs
 
+* [[2.5 | http://FasterXML.github.com/jackson-databind/javadoc/2.5/]]
 * [[2.4 | http://FasterXML.github.com/jackson-databind/javadoc/2.4/]]
 * [[2.3 | http://FasterXML.github.com/jackson-databind/javadoc/2.3.0/]]
 * [[2.2 | http://FasterXML.github.com/jackson-databind/javadoc/2.2.0/]]
@@ -40,7 +41,8 @@ The most convenient method for using Jackson is to use Maven repositories and bu
 
 Note: designation in parenthesis indicates whether new patch releases may be issued for branch -- typically we try to keep 2 open branches.
 
-* [[2.4.2 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.4.2/jackson-databind-2.4.2.jar ]] (15-Aug-2014) (open branch)
+* [[2.5.0 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.5.0/jackson-databind-2.5.0.jar ]] (01-Jan-2015) (open branch)
+* [[2.4.4 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.4.4/jackson-databind-2.4.4.jar ]] (24-Nov-2014) (open branch)
 * [[2.3.4 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.3.4/jackson-databind-2.3.4.jar ]] (17-Jul-2014) (open branch)
 * [[2.2.4 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.2.4/jackson-databind-2.2.4.jar ]] (10-Jun-2014)
 * [[2.1.5 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.1.5/jackson-databind-2.1.5.jar ]] (02-May-2013)
@@ -54,8 +56,10 @@ For earlier (1.x) Jackson versions, go to the [Old Download page](http://wiki.fa
 
 Snapshots can be found from Sonatype Maven Snapshot repository:
 
-    <snapshotRepository>
-      <id>sonatype-nexus-snapshots</id>
-      <name>Sonatype Nexus Snapshots</name>
-      <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-    </snapshotRepository>
+```xml
+<snapshotRepository>
+  <id>sonatype-nexus-snapshots</id>
+  <name>Sonatype Nexus Snapshots</name>
+  <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+</snapshotRepository>
+```
