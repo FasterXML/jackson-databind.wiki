@@ -7,21 +7,25 @@ Settings can be divided in couple of loose categories, as follows.
 
 ## Annotation handling
 
-* USE_ANNOTATIONS (default: true): whether any annotation processing is used or not -- may be useful on platforms where annotation-processing is hideously expensive
+* `USE_ANNOTATIONS` (default: true): whether any annotation processing is used or not
+    * may be useful on platforms where annotation-processing is hideously expensive (like Android)
 
 ## Introspection
 
-* AUTO_DETECT_CREATORS (default: true)
-* AUTO_DETECT_FIELDS (default: true)
-* AUTO_DETECT_GETTERS (default: true)
-* AUTO_DETECT_IS_GETTERS (default: true)
-* AUTO_DETECT_SETTERS (default: true)
-* REQUIRE_SETTERS_FOR_GETTERS(default:  false)
-* USE_GETTERS_AS_SETTERS (default: true)
-* CAN_OVERRIDE_ACCESS_MODIFIERS (default: true)
-* INFER_PROPERTY_MUTATORS (default: true) (since [2.2](http://wiki.fasterxml.com/JacksonRelease22))
+* `AUTO_DETECT_CREATORS` (default: true)
+* `AUTO_DETECT_FIELDS` (default: true)
+* `AUTO_DETECT_GETTERS` (default: true)
+* `AUTO_DETECT_IS_GETTERS` (default: true)
+* `AUTO_DETECT_SETTERS` (default: true)
+* `REQUIRE_SETTERS_FOR_GETTERS` (default:  false)
+* `USE_GETTERS_AS_SETTERS` (default: true)
+* `CAN_OVERRIDE_ACCESS_MODIFIERS` (default: true)
+* `INFER_PROPERTY_MUTATORS` (default: true) (since [2.2](http://wiki.fasterxml.com/JacksonRelease22))
     * If enabled, mutators (field or setter used for changing POJO property value) may be inferred: that is, un-annotated, not-visible field or setter can be considered mutator if (and only if!) there is a fully visible or explicitly annotated (`@JsonProperty`) accessor (getter or field) with same logical name.
     * Enabled by default for convenience: may be disabled if fully explicit annotations are desired.
+* `ALLOW_FINAL_FIELDS_AS_MUTATORS` (default: true) (since [2.2](http://wiki.fasterxml.com/JacksonRelease22)): Feature that determines whether member fields declared as 'final' may be auto-detected to be used mutators (used to change value of the logical property) or not
+    * If enabled, 'final' access modifier has no effect, and such fields may be detected according to usual visibility and inference rules; if disabled, such fields are NOT used as mutators except if explicitly annotated for such use.
+    * Feature is enabled by default, for backwards compatibility reasons.
 
 ## Name handling
 
@@ -38,7 +42,7 @@ Settings can be divided in couple of loose categories, as follows.
 
 ## Other
 
-* USE_STATIC_TYPING (default: false)
-* DEFAULT_VIEW_INCLUSION (default: true)
-* IGNORE_DUPLICATE_MODULE_REGISTRATIONS (default: true): Feature that determines whether multiple registrations of same module should be ignored or not
+* `USE_STATIC_TYPING` (default: false)
+* `DEFAULT_VIEW_INCLUSION` (default: true)
+* `IGNORE_DUPLICATE_MODULE_REGISTRATIONS` (default: true): Feature that determines whether multiple registrations of same module should be ignored or not
     * if enabled, only the first registration call results in module being called, and possible duplicate calls are silently ignored; if disabled, no checking is done and all registration calls are dispatched to module.
