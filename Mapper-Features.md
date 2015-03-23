@@ -7,21 +7,21 @@ Settings can be divided in couple of loose categories, as follows.
 
 ## Annotation handling
 
- * USE_ANNOTATIONS (default: true): whether any annotation processing is used or not -- may be useful on platforms where annotation-processing is hideously expensive
+* USE_ANNOTATIONS (default: true): whether any annotation processing is used or not -- may be useful on platforms where annotation-processing is hideously expensive
 
 ## Introspection
 
- * AUTO_DETECT_CREATORS (default: true)
- * AUTO_DETECT_FIELDS (default: true)
- * AUTO_DETECT_GETTERS (default: true)
- * AUTO_DETECT_IS_GETTERS (default: true)
- * AUTO_DETECT_SETTERS (default: true)
- * REQUIRE_SETTERS_FOR_GETTERS(default:  false)
- * USE_GETTERS_AS_SETTERS (default: true)
- * CAN_OVERRIDE_ACCESS_MODIFIERS (default: true)
- * INFER_PROPERTY_MUTATORS (default: true)
-     * If enabled, mutators (field or setter used for changing POJO property value) may be inferred: that is, un-annotated, not-visible field or setter can be considered mutator if (and only if!) there is a fully visible or explicitly annotated (`@JsonProperty`) accessor (getter or field) with same logical name.
-     * Enabled by default for convenience: may be disabled if fully explicit annotations are desired.
+* AUTO_DETECT_CREATORS (default: true)
+* AUTO_DETECT_FIELDS (default: true)
+* AUTO_DETECT_GETTERS (default: true)
+* AUTO_DETECT_IS_GETTERS (default: true)
+* AUTO_DETECT_SETTERS (default: true)
+* REQUIRE_SETTERS_FOR_GETTERS(default:  false)
+* USE_GETTERS_AS_SETTERS (default: true)
+* CAN_OVERRIDE_ACCESS_MODIFIERS (default: true)
+* INFER_PROPERTY_MUTATORS (default: true) (since [2.2](http://wiki.fasterxml.com/JacksonRelease22))
+    * If enabled, mutators (field or setter used for changing POJO property value) may be inferred: that is, un-annotated, not-visible field or setter can be considered mutator if (and only if!) there is a fully visible or explicitly annotated (`@JsonProperty`) accessor (getter or field) with same logical name.
+    * Enabled by default for convenience: may be disabled if fully explicit annotations are desired.
 
 ## Name handling
 
@@ -30,10 +30,15 @@ Settings can be divided in couple of loose categories, as follows.
     * Note that this is just the default behavior, and can be overridden by explicit overrides in classes, for example with `@JsonPropertyOrder`
 * `USE_WRAPPER_NAME_AS_PROPERTY_NAME` (default: false) (since [2.2](http://wiki.fasterxml.com/JacksonRelease22)): Feature that can be enabled to make property names be overridden by wrapper name (usually detected with annotations as defined by {@link AnnotationIntrospector#findWrapperName}. If enabled, all properties that have associated non-empty Wrapper name will use that wrapper name instead of property name.
     * If disabled, wrapper name is only used for wrapping (if anything).
-* `ACCEPT_CASE_INSENSITIVE_PROPERTIES` (default: false) (since [2.5](../../jackson/wiki/Jackson-Release-2.5): Feature that will allow for more forgiving deserialization of incoming JSON: If enabled, the bean properties will be matched using their lower-case equivalents, meaning that any case-combination (incoming and matching names are canonicalized by lower-casing) should work.
+* `ACCEPT_CASE_INSENSITIVE_PROPERTIES` (default: false) (since [2.5](../../jackson/wiki/Jackson-Release-2.5): Feature that will allow for more forgiving deserialization of incoming JSON.
+    * If enabled, the bean properties will be matched using their lower-case equivalents, meaning that any case-combination (incoming and matching names are canonicalized by lower-casing) should work.
     * Note that there is additional performance overhead since incoming property names need to be lower-cased before comparison, for cases where there are upper-case letters. Overhead is more significant if non-lower-case characters are included (i.e. name needs to be changed on the fly)
+* `USE_STD_BEAN_NAMING` (default: false) (since [2.5](../../jackson/wiki/Jackson-Release-2.5): Feature that may be enabled to enforce strict compatibility with Bean name introspection, instead of slightly different mechanism Jackson defaults to.
+    * Specific difference is that Jackson always lower cases leading upper-case letters, so "getURL()" becomes "url" property; whereas standard Bean naming **only** lower-cases the first letter if it is NOT followed by another upper-case letter (so "getURL()" would result in "URL" property).
 
 ## Other
 
- * USE_STATIC_TYPING (default: false)
- * DEFAULT_VIEW_INCLUSION (default: true)
+* USE_STATIC_TYPING (default: false)
+* DEFAULT_VIEW_INCLUSION (default: true)
+* IGNORE_DUPLICATE_MODULE_REGISTRATIONS (default: true): Feature that determines whether multiple registrations of same module should be ignored or not
+    * if enabled, only the first registration call results in module being called, and possible duplicate calls are silently ignored; if disabled, no checking is done and all registration calls are dispatched to module.
