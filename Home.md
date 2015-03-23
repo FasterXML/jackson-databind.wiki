@@ -7,6 +7,8 @@ Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LIC
 FasterXML also explicitly allows users to alternatively license component under [Lesser GPL (LGPL) 2.1](http://www.gnu.org/copyleft/lesser.html) up to and including version 2.2.
 If so, they may want to repackage artifacts to reflect their choice of license to use
 
+For alternate licensing arrangements, please contact `info` at `fasterxml.com`: commercial licensing is also available.
+
 ## Documentation
 
 ### Reference manual
