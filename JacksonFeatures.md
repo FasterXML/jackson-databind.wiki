@@ -24,10 +24,19 @@ ObjectReader r2 = r2.with(DeserializationFeature.USE_JAVA_ARRAY_FOR_JSON_ARRAY)
    .without(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
 ```
 
+Since both `ObjectReader` / `ObjectWriter` are immutable, methods will create new readers/writers and configuration is fully thread-safe. Cost of these instances is minimal (unlike cost of creating `ObjectMapper`s, which is substantial) so while they may be freely shared and pooled, this is typically not necessary nor improve performance measurably.
+
 Additional notes:
 
 * Most databind features do NOT affect Tree Model (`JsonNode`) since Tree Model is meant to be 1-to-1 representation of underlying physical content, and as such, minimal amount of converting is done on purpose.
 
 ## Streaming API features
 
-Similarly, low-level features are divided in 3 categories
+Similarly, low-level features are divided in 3 categories:
+
+* [Factory features](../../jackson-core/wiki/JsonFactory-Features)
+* [Generator features](../../jackson-core/wiki/JsonGenerator-Features) (generating content encoded as JSON and other supported data formats)
+* [Parser features](../../jackson-core/wiki/JsonParser-Features) (decoding content encoded as JSON and other supported data formats)
+
+Similar to databind features, Factory Features may only be changed after constructing factory (either directly, or automatically via `ObjectMapper`), but before usage.
+Parser and Generator Features may be modified dynamically between calls, using `ObjectReader` and `ObjectWriter` methods similar to how Serialization and Deserialization features may be enabled and disabled.
