@@ -58,18 +58,26 @@ Settings can be divided in couple of loose categories, as follows.
 
 ## Failure handling
 
+* **FAIL_ON_IGNORED_PROPERTIES** (default: false) (since [2.3](../../jackson/wiki/Jackson-Release-2.3))
+    * Determines what happens if an explicitly ignored property is encountered during deserialization; if true, a `JsonMappingException` will be thrown; if false, it will quietly skipped.
 * **FAIL_ON_UNKNOWN_PROPERTIES** (default: true)
     * Used to control whether encountering of unknown properties (one for which there is no setter; and there is no fallback "any setter" method defined using `@JsonAnySetter` annotation) should result in a `JsonMappingException` (when enabled), or just quietly ignored (when disabled)
+* **FAIL_ON_INVALID_SUBTYPE** (default: true) (since [2.2](../../jackson/wiki/Jackson-Release-2.2))
+    * Determines what happens when type information for polymorphic types (see `@JsonTypeInfo`) is either missing or invalid (unmappable); if enabled, exception is thrown; if disabled, null reference is used instead (as type can not be determined).
 * **FAIL_ON_NULL_FOR_PRIMITIVES** (default: false)
     * Determines whether JSON null is acceptable for Java primitive types (`int`, `boolean`, `double` etc); if set to 'false', default value is used; if 'true', a `JsonProcessingException` will be thrown.
 * **FAIL_ON_NUMBERS_FOR_ENUMS** (default: false)
     * Determines whether JSON integer numbers (0, 1, 2, ...) can be deserialized into Java Enum types; if set to 'false', this is legal and value is used to deserialize value that matches Enum.ordinal(); if 'true', trying to deserialize JSON number into Enum throws a `JsonProcessingException`
-* **FAIL_ON_INVALID_SUBTYPE** (default: true) (since [2.2](../../jackson/wiki/Jackson-Release-2.2))
-    * Determines what happens when type information for polymorphic types (see `@JsonTypeInfo`) is either missing or invalid (unmappable); if enabled, exception is thrown; if disabled, null reference is used instead (as type can not be determined).
 * **FAIL_ON_READING_DUP_TREE_KEY** (default: false) (since [2.3](../../jackson/wiki/Jackson-Release-2.3))
     * Determines what happens when incoming JSON has duplicate property names, when parsing as JSON Trees (`JsonNode`): if enabled, an exception is thrown; if false, no exception thrown and the last value is used.
-* **FAIL_ON_IGNORED_PROPERTIES** (default: false) (since [2.3](../../jackson/wiki/Jackson-Release-2.3))
-    * Determines what happens if an explicitly ignored property is encountered during deserialization; if true, a `JsonMappingException` will be thrown; if false, it will quietly skipped.
+* **FAIL_ON_UNRESOLVED_OBJECT_IDS** (default: true) (since [2.5](../../jackson/wiki/Jackson-Release-2.5))
+    * Feature that determines what happens if an Object Id reference is encountered that does not refer to an actual Object with that id ("unresolved Object Id")
+    * If enabled, a `JsonMappingException` will be thrown
+    * If disabled, `null` reference is used in place of resolved Java Object
+* **FAIL_ON_MISSING_CREATOR_PROPERTIES** (default: false) (since [2.6](../../jackson/wiki/Jackson-Release-2.6))
+    * Feature that determines what happens if one or more Creator properties (properties bound to parameters of Creator method (constructor or static factory method)) are missing value to bind to from content.
+    * If enabled, a `JsonMappingException` (with information like name of the first missing property) will be thrown
+    * If disabled, the "null value" for matching type is used instead (null value is determined by `JsonSerializer` for the type, usually `null` but custom deserializers may choose other placeholder).
 * **WRAP_EXCEPTIONS** (default:true)
     * Determines whether Jackson is to catch `Exception`s other than `IOException` and its own exception types, to add more information on location and path to property.
     * If disabled, exceptions like `IllegalArgumentException` are passed as-is; if enabled, they will be caught and re-thrown as a Jackson exception (`JsonMappingException` or its subtype)
