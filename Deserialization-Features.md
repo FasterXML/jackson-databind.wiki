@@ -2,12 +2,14 @@
 
 Jackson defines a set of features that relate to deserialization (reading JSON into Java Objects), and that can be changed on per-call basis, by using `ObjectReader`; for example:
 
-    final ObjectReader r = objectMapper.reader(MyType.class);
-    // enable one feature, disable another
-    MyType value = r
-      .with(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS)
-      .without(DeserializationFeature.WRAP_EXCEPTIONS)
-      .readValue(source);
+```java
+final ObjectReader r = objectMapper.reader(MyType.class);
+// enable one feature, disable another
+MyType value = r
+  .with(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS)
+  .without(DeserializationFeature.WRAP_EXCEPTIONS)
+  .readValue(source);
+```
 
 You can also change defaults for `ObjectMapper`, to be used as the base for all `ObjectReader` instances, using `enable(feature)`, `disable(feature)` and `configure(feature, state)` methods.
 
@@ -37,8 +39,10 @@ Settings can be divided in couple of loose categories, as follows.
 
 ## Value conversions
 
+* **ACCEPT_EMPTY_ARRAY_AS_NULL_OBJECT** (default: false)
+    * Determines whether empty Array value ("[ ]" in JSON) is accepted as null value for regular POJOs ("beans") with data-binding: this can be useful when dealing endpoints written in a language like PHP that has loose typing and may represent missing objects as empty Arrays.
 * **ACCEPT_EMPTY_STRING_AS_NULL_OBJECT** (default: false)
-    * Determines whether empty JSON String value is accepted as null value for regular POJOs ("beans") with data-binding: this can be useful when dealing endpoints written in a language that has loose typing and may represent missing objects as Empty Strings.
+    * Determines whether empty String value is accepted as null value for regular POJOs ("beans") with data-binding: this can be useful when dealing endpoints written in a language that has loose typing and may represent missing objects as Empty Strings.
 * **READ_UNKNOWN_ENUM_VALUES_AS_NULL** (default: false)
     * Feature that allows unknown `Enum` values to be parsed as Java null values. If disabled, unknown Enum values will throw exceptions.
     * Note that in some cases this will basically ignore unknown Enum values; this is the keys for keys of `java.util.EnumMap` and values of `java.util.EnumSet` (because nulls are not accepted in these cases.
