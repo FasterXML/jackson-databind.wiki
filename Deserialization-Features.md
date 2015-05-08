@@ -50,11 +50,11 @@ Settings can be divided in couple of loose categories, as follows.
 * **ADJUST_DATES_TO_CONTEXT_TIME_ZONE** (default: true) (since [2.2](../../jackson/wiki/Jackson-Release-2.2))
     * Feature that specifies whether context provided `java.util.TimeZone` `SerializerProvider#getTimeZone()} should be used to adjust Date/Time values on deserialization, even if value itself contains timezone information.
     * If enabled, contextual `TimeZone` will essentially override any other `TimeZone` information; if disabled, it will only be used if value itself does not contain any TimeZone information.
+* **READ_DATE_TIMESTAMPS_AS_NANOSECONDS** (default: false) (since [2.2](../../jackson/wiki/Jackson-Release-2.2))
+    * Feature that controls whether numeric timestamp values are expected to be written using nanosecond timestamps (enabled) or not (disabled); if disabled, standard millisecond timestamps are assumed.
 * **READ_UNKNOWN_ENUM_VALUES_AS_NULL** (default: false)
     * Feature that allows unknown `Enum` values to be parsed as Java null values. If disabled, unknown Enum values will throw exceptions.
     * Note that in some cases this will basically ignore unknown Enum values; this is the keys for keys of `java.util.EnumMap` and values of `java.util.EnumSet` (because nulls are not accepted in these cases.
-* **READ_DATE_TIMESTAMPS_AS_NANOSECONDS** (default: false) (since [2.2](../../jackson/wiki/Jackson-Release-2.2))
-    * Feature that controls whether numeric timestamp values are expected to be written using nanosecond timestamps (enabled) or not (disabled); if disabled, standard millisecond timestamps are assumed.
 
 ## Failure handling
 
