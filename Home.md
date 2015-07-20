@@ -21,12 +21,13 @@ For alternate licensing arrangements, please contact `info` at `fasterxml.com`: 
 
 ### Javadocs
 
+* [[2.6 | http://FasterXML.github.com/jackson-databind/javadoc/2.6/]]
 * [[2.5 | http://FasterXML.github.com/jackson-databind/javadoc/2.5/]]
 * [[2.4 | http://FasterXML.github.com/jackson-databind/javadoc/2.4/]]
 * [[2.3 | http://FasterXML.github.com/jackson-databind/javadoc/2.3.0/]]
 * [[2.2 | http://FasterXML.github.com/jackson-databind/javadoc/2.2.0/]]
 * [[2.1 | http://FasterXML.github.com/jackson-databind/javadoc/2.1.0/]]
-* [[2.0.x | http://FasterXML.github.com/jackson-databind/javadoc/2.0.6/]]
+* [[2.0 | http://FasterXML.github.com/jackson-databind/javadoc/2.0.6/]]
 
 Older [[1.x Javadocs | http://wiki.fasterxml.com/JacksonJavaDocs]].
 
@@ -43,9 +44,10 @@ The most convenient method for using Jackson is to use Maven repositories and bu
 
 Note: designation in parenthesis indicates whether new patch releases may be issued for branch -- typically we try to keep 2 open branches.
 
-* [[2.5.0 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.5.0/jackson-databind-2.5.0.jar ]] (01-Jan-2015) (open branch)
-* [[2.4.5 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.4.5/jackson-databind-2.4.5.jar ]] (13-Jan-2015) (open branch)
-* [[2.3.4 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.3.4/jackson-databind-2.3.4.jar ]] (17-Jul-2014) (open branch)
+* [[2.6.0 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.6.0/jackson-databind-2.6.0.jar ]] (19-Jul-2015) (open branch)
+* [[2.5.4 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.5.0/jackson-databind-2.5.4.jar ]] (10-Jun-2015) (open branch)
+* [[2.4.6.1 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.4.6.1/jackson-databind-2.4.6.1.jar ]] (10-Jun-2015) (closed branch)
+* [[2.3.5 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.3.5/jackson-databind-2.3.5.jar ]] (14-Jan-2015) (open branch for JDK 1.6 / Scala 2.9 compatibility)
 * [[2.2.4 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.2.4/jackson-databind-2.2.4.jar ]] (10-Jun-2014)
 * [[2.1.5 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.1.5/jackson-databind-2.1.5.jar ]] (02-May-2013)
 * [[2.0.6 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.0.6/jackson-databind-2.0.6.jar ]] (05-Sep-2012)
