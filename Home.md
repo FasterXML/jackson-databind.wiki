@@ -19,7 +19,9 @@ For alternate licensing arrangements, please contact `info` at `fasterxml.com`: 
     * [Deserialization](Deserialization-Features)
     * [Serialization](Serialization-Features)
 
-### Javadocs
+## Javadocs
+
+### 2.x
 
 * [[2.6 | http://FasterXML.github.com/jackson-databind/javadoc/2.6/]]
 * [[2.5 | http://FasterXML.github.com/jackson-databind/javadoc/2.5/]]
@@ -29,7 +31,11 @@ For alternate licensing arrangements, please contact `info` at `fasterxml.com`: 
 * [[2.1 | http://FasterXML.github.com/jackson-databind/javadoc/2.1.0/]]
 * [[2.0 | http://FasterXML.github.com/jackson-databind/javadoc/2.0.6/]]
 
-Older [[1.x Javadocs | http://wiki.fasterxml.com/JacksonJavaDocs]].
+### 1.x
+
+(note: Jackson 1.x did NOT separate javadocs by component, so this includes ALL parts, streaming parser, mapper/databind, extensions)
+
+* [1.9](http://FasterXML.github.com/jackson-databind/javadoc/1.9/)
 
 ## External
 
