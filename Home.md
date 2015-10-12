@@ -44,8 +44,8 @@ The most convenient method for using Jackson is to use Maven repositories and bu
 
 Note: designation in parenthesis indicates whether new patch releases may be issued for branch -- typically we try to keep 2 open branches.
 
-* [[2.6.0 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.6.0/jackson-databind-2.6.0.jar ]] (19-Jul-2015) (open branch)
-* [[2.5.4 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.5.0/jackson-databind-2.5.4.jar ]] (10-Jun-2015) (open branch)
+* [[2.6.2 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.6.2/jackson-databind-2.6.2.jar ]] (14-Sep-2015) (open branch)
+* [[2.5.4 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.5.4/jackson-databind-2.5.4.jar ]] (10-Jun-2015) (open branch)
 * [[2.4.6.1 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.4.6.1/jackson-databind-2.4.6.1.jar ]] (10-Jun-2015) (closed branch)
 * [[2.3.5 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.3.5/jackson-databind-2.3.5.jar ]] (14-Jan-2015) (open branch for JDK 1.6 / Scala 2.9 compatibility)
 * [[2.2.4 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.2.4/jackson-databind-2.2.4.jar ]] (10-Jun-2014)
