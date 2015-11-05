@@ -35,7 +35,11 @@ Settings can be divided in couple of loose categories, as follows.
 ## Reflection, access
 
 * `CAN_OVERRIDE_ACCESS_MODIFIERS` (default: true)
+    * Feature that determines whether method and field access modifier settings can be overridden when accessing properties. If enabled, method `AccessibleObject#setAccessible` may be called to enable access to otherwise unaccessible objects.
 * `OVERRIDE_PUBLIC_ACCESS_MODIFIERS` (default: true) (since [2.7](../../../jackson/Jackson-Release-2.7))
+    * If `CAN_OVERRIDE_ACCESS_MODIFIERS` is enabled, this feature further determines whether `setAccessible(true)` is called on members (methods, fields, constructors):
+        * For non-public members (or, `public` members of non-public classes), call is always made since Reflection access is not possible otherwise
+        * For `public` members (of public classes), calls is only made if this feature is enabled
 
 ## Name handling
 
