@@ -10,22 +10,32 @@ Settings can be divided in couple of loose categories, as follows.
 * `USE_ANNOTATIONS` (default: true): whether any annotation processing is used or not
     * may be useful on platforms where annotation-processing is hideously expensive (like Android)
 
-## Introspection
+## Introspection, property detection
 
 * `AUTO_DETECT_CREATORS` (default: true)
+    * If enabled, some Creator methods (constructor, static factory method that returns value of `this` type) may be automatically detected, without explicit `@JsonCreator` annotation
+    * To be auto-detected, Creator method has to:
+         * Be public
+         * Take only one argument, of type: `String`, `int`, `long` or `boolean`
+         * For factory methods, name of the method has to be `valueOf`; other factory methods are not auto-detected
+    * Only "delegating" style is supported, as of Jackson 2.7 (this may change in future)
 * `AUTO_DETECT_FIELDS` (default: true)
 * `AUTO_DETECT_GETTERS` (default: true)
 * `AUTO_DETECT_IS_GETTERS` (default: true)
 * `AUTO_DETECT_SETTERS` (default: true)
 * `REQUIRE_SETTERS_FOR_GETTERS` (default:  false)
 * `USE_GETTERS_AS_SETTERS` (default: true)
-* `CAN_OVERRIDE_ACCESS_MODIFIERS` (default: true)
 * `INFER_PROPERTY_MUTATORS` (default: true) (since [2.2](http://wiki.fasterxml.com/JacksonRelease22))
     * If enabled, mutators (field or setter used for changing POJO property value) may be inferred: that is, un-annotated, not-visible field or setter can be considered mutator if (and only if!) there is a fully visible or explicitly annotated (`@JsonProperty`) accessor (getter or field) with same logical name.
     * Enabled by default for convenience: may be disabled if fully explicit annotations are desired.
-* `ALLOW_FINAL_FIELDS_AS_MUTATORS` (default: true) (since [2.2](http://wiki.fasterxml.com/JacksonRelease22)): Feature that determines whether member fields declared as 'final' may be auto-detected to be used mutators (used to change value of the logical property) or not
+* `ALLOW_FINAL_FIELDS_AS_MUTATORS` (default: true) (since [2.2](../../../jackson/Jackson-Release-2.2)): Feature that determines whether member fields declared as 'final' may be auto-detected to be used mutators (used to change value of the logical property) or not
     * If enabled, 'final' access modifier has no effect, and such fields may be detected according to usual visibility and inference rules; if disabled, such fields are NOT used as mutators except if explicitly annotated for such use.
     * Feature is enabled by default, for backwards compatibility reasons.
+
+## Reflection, access
+
+* `CAN_OVERRIDE_ACCESS_MODIFIERS` (default: true)
+* `OVERRIDE_PUBLIC_ACCESS_MODIFIERS` (default: true) (since [2.7](../../../jackson/Jackson-Release-2.7))
 
 ## Name handling
 
