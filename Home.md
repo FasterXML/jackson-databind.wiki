@@ -53,7 +53,7 @@ Note: designation in parenthesis indicates whether new patch releases may be iss
 * [[2.6.4 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.6.4/jackson-databind-2.6.4.jar ]] (07-Dec-2015) (open branch)
 * [[2.5.5 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.5.5/jackson-databind-2.5.5.jar ]] (07-Dec-2015) (closed branch)
 * [[2.4.6.1 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.4.6.1/jackson-databind-2.4.6.1.jar ]] (10-Jun-2015) (closed branch)
-* [[2.3.5 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.3.5/jackson-databind-2.3.5.jar ]] (14-Jan-2015) (open branch for JDK 1.6 / Scala 2.9 compatibility)
+* [[2.3.5 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.3.5/jackson-databind-2.3.5.jar ]] (14-Jan-2015) (open branch for JDK 1.5 / Scala 2.9 compatibility)
 * [[2.2.4 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.2.4/jackson-databind-2.2.4.jar ]] (10-Jun-2014)
 * [[2.1.5 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.1.5/jackson-databind-2.1.5.jar ]] (02-May-2013)
 * [[2.0.6 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.0.6/jackson-databind-2.0.6.jar ]] (05-Sep-2012)
