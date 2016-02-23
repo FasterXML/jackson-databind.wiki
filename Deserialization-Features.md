@@ -55,7 +55,7 @@ Settings can be divided in couple of loose categories, as follows.
 * **READ_UNKNOWN_ENUM_VALUES_AS_NULL** (default: false)
     * Feature that allows unknown `Enum` values to be parsed as Java null values. If disabled, unknown Enum values will throw exceptions.
     * Note that in some cases this will basically ignore unknown Enum values; this is the keys for keys of `java.util.EnumMap` and values of `java.util.EnumSet` (because nulls are not accepted in these cases.
-* **READ_UNKNOWN_ENUM_VALUES_USING_DEFAULT_VALUE** (default: false) (since [2.8](../../jackson/wiki/Jackson-Release-2.8)
+* **READ_UNKNOWN_ENUM_VALUES_USING_DEFAULT_VALUE** (default: false) (since [2.8](../../jackson/wiki/Jackson-Release-2.8))
     * Feature that allows unknown `Enum` values to be ignored and in their place, use a predefined value (specified using the `@JsonEnumDefaultValue` annotation)
 
 ## Failure handling
