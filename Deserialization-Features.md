@@ -57,6 +57,16 @@ Settings can be divided in couple of loose categories, as follows.
     * Note that in some cases this will basically ignore unknown Enum values; this is the keys for keys of `java.util.EnumMap` and values of `java.util.EnumSet` (because nulls are not accepted in these cases.
 * **READ_UNKNOWN_ENUM_VALUES_USING_DEFAULT_VALUE** (default: false) (since [2.8](../../jackson/wiki/Jackson-Release-2.8))
     * Feature that allows unknown `Enum` values to be ignored and in their place, use a predefined value (specified using the `@JsonEnumDefaultValue` annotation)
+    * Example: 
+      ```
+      enum MyEnum { A, B, @JsonEnumDefaultValue UNKNOWN }
+      ...
+      final ObjectMapper mapper = new ObjectMapper();
+      mapper.enable(DeserializationFeature.READ_UNKNOWN_ENUM_VALUES_USING_DEFAULT_VALUE);
+      
+      MyEnum value = mapper.readValue("\"foo\"", EnumWithDefaultAnnoAndConstructor.class);
+      assertSame(MyEnum.UNKNOWN, value);
+      ```
 
 ## Failure handling
 
