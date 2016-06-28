@@ -1,4 +1,4 @@
-# Jackson on/off features: MapperFeature
+# Jackson on/off features: MapperFeature.
 
 Jackson defines a set of per-mapper configuration, which can ONLY be defined before using `ObjectMapper` -- meaning that these settings can not be changed on-the-fly, on per-request basis.
 They configure fundamental POJO introspection details, and resulting built objects (serializers, deserializers, related) are heavily cached. If you need differing settings for these, you have to use separate `ObjectMapper` instances.
