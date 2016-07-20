@@ -23,6 +23,7 @@ For alternate licensing arrangements, please contact `info` at `fasterxml.com`: 
 
 ### 2.x
 
+* [[2.8 | http://FasterXML.github.com/jackson-databind/javadoc/2.8/]]
 * [[2.7 | http://FasterXML.github.com/jackson-databind/javadoc/2.7/]]
 * [[2.6 | http://FasterXML.github.com/jackson-databind/javadoc/2.6/]]
 * [[2.5 | http://FasterXML.github.com/jackson-databind/javadoc/2.5/]]
