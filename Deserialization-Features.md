@@ -64,7 +64,7 @@ Settings can be divided in couple of loose categories, as follows.
       final ObjectMapper mapper = new ObjectMapper();
       mapper.enable(DeserializationFeature.READ_UNKNOWN_ENUM_VALUES_USING_DEFAULT_VALUE);
       
-      MyEnum value = mapper.readValue("\"foo\"", EnumWithDefaultAnnoAndConstructor.class);
+      MyEnum value = mapper.readValue("\"foo\"", MyEnum.class);
       assertSame(MyEnum.UNKNOWN, value);
       ```
 
