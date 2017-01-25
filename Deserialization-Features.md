@@ -21,7 +21,7 @@ Settings can be divided in couple of loose categories, as follows.
     * Controls whether `java.math.BigDecimal` is used for deserializing JSON floating point numbers, when resulting type is a generic type `java.lang.Object`) or generic number type (`java.lang.Number`); if disabled type will be `java.lang.Double`.
     * Does not affect explicit type (i.e. if expected result type is `java.lang.Double` or such)
 * **USE_BIG_INTEGER_FOR_INTS** (default: false)
-    * Similar to `USE_BIG_DECIMAL_FOR_FLOATS`, but used when value to map is a JSON integer number (numeric value without decimal point). If enabled, type `java.math.BigInteger}}} is used for binding to generic types; if disabled, `java.lang.Integer` or `java.lang.Long` is used (smallest applicable type that can contain actual value)
+    * Similar to `USE_BIG_DECIMAL_FOR_FLOATS`, but used when value to map is a JSON integer number (numeric value without decimal point). If enabled, type `java.math.BigInteger` is used for binding to generic types; if disabled, `java.lang.Integer` or `java.lang.Long` is used (smallest applicable type that can contain actual value)
 * **USE_JAVA_ARRAY_FOR_JSON_ARRAY** (default: false)
     * Determines whether to bind JSON Arrays as `java.util.Lists` or `Object[]` instances, when binding to nominal type of `java.lang.Object`: if disabled, as `java.util.List`, if enabled as `Object[]`.
 * **READ_ENUMS_USING_TO_STRING** (default: false)
