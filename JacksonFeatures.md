@@ -7,9 +7,9 @@ that affect behavior of [Streaming API](../../jackson-core) behavior (`JsonParse
 
 For core databinding, features are divided further in 3 categories:
 
-* [Mapper features](Mapper Features)
-* [Serialization features](Serialization Features) (writing POJOs as JSON and other formats)
-* [Deserialization features](Deserialization Features) (reading JSON and other formats as POJOs)
+* [Mapper features](Mapper-Features)
+* [Serialization features](Serialization-Features) (writing POJOs as JSON and other formats)
+* [Deserialization features](Deserialization-Features) (reading JSON and other formats as POJOs)
 
 Of these, Mapper Features can **only be modified before using `ObjectMapper`**: changes after use
 may or may not take effects. If you need different configured mapper (or `ObjectWriter` or `ObjectReader`), you will need a new mapper instance: you can do this with `ObjectMapper.copy()` -- it will copy current settings, but allow changes to Mapper Features.
