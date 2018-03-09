@@ -1,15 +1,8 @@
 # Jackson Core Databind: download
 
-## Stable versions
+## Official releases
 
-* [[2.3.1 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.3.1/jackson-databind-2.3.1.jar ]] (28-Dec-2013)
-* [[2.2.3 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.2.3/jackson-databind-2.2.3.jar ]] (23-Aug-2013)
-* [[2.1.5 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.1.5/jackson-databind-2.1.5.jar ]] (02-May-2013)
-* [[2.0.6 | http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.0.6/jackson-databind-2.0.6.jar ]] (05-Sep-2012)
-
-## Older
-
-For earlier (1.x) Jackson versions, go to the [Old Download page](http://wiki.fasterxml.com/JacksonDownload)
+All [releases](../../../jackson/wiki/Jackson-Releases) are accessible via Maven Central repository.
 
 ## Snapshots
 
