@@ -2,7 +2,7 @@
 
 ## Official releases
 
-All [releases](../../../jackson/wiki/Jackson-Releases) are accessible via Maven Central repository.
+All 2.x [releases](../../jackson/wiki/Jackson-Releases) are accessible via Maven Central repository.
 
 ## Snapshots
 
