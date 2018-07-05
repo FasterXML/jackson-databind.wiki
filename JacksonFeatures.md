@@ -36,7 +36,7 @@ Similarly, low-level features are divided in 3 categories:
 
 * [Factory features](../../jackson-core/wiki/JsonFactory-Features)
 * [Generator features](../../jackson-core/wiki/JsonGenerator-Features) (generating content encoded as JSON and other supported data formats)
-* [Parser features](../../jackson-core/wiki/JsonParser-Features) (decoding content encoded as JSON and other supported data formats)
+* [Parser features](../../jackson-core/wiki/JsonParser-Features) (decoding content encoded as JSON and other supported data formats)ew
 
 Similar to databind features, Factory Features may only be changed after constructing factory (either directly, or automatically via `ObjectMapper`), but before usage.
 Parser and Generator Features may be modified dynamically between calls, using `ObjectReader` and `ObjectWriter` methods similar to how Serialization and Deserialization features may be enabled and disabled.
