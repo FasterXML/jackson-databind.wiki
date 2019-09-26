@@ -18,6 +18,7 @@ Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LIC
 
 ### 2.x
 
+* [2.10](http://FasterXML.github.com/jackson-databind/javadoc/2.10/)
 * [2.9](http://FasterXML.github.com/jackson-databind/javadoc/2.9/)
 * [[2.8 | http://FasterXML.github.com/jackson-databind/javadoc/2.8/]]
 * [[2.7 | http://FasterXML.github.com/jackson-databind/javadoc/2.7/]]
