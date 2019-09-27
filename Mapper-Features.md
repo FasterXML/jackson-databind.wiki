@@ -25,7 +25,8 @@ Settings can be divided in couple of loose categories, as follows.
 * `AUTO_DETECT_SETTERS` (default: true)
 * `REQUIRE_SETTERS_FOR_GETTERS` (default:  false)
 * `USE_GETTERS_AS_SETTERS` (default: true)
-* `INFER_PROPERTY_MUTATORS` (default: true) (since [2.2](http://wiki.fasterxml.com/JacksonRelease22))
+* `INFER_CREATOR_FROM_CONSTRUCTOR_PROPERTIES` (default: true`) (since [2.9](../../../jackson/Jackson-Release-29))
+* `INFER_PROPERTY_MUTATORS` (default: true) (since [2.2](../../../jackson/Jackson-Release-2.2))
     * If enabled, mutators (field or setter used for changing POJO property value) may be inferred: that is, un-annotated, not-visible field or setter can be considered mutator if (and only if!) there is a fully visible or explicitly annotated (`@JsonProperty`) accessor (getter or field) with same logical name.
     * Enabled by default for convenience: may be disabled if fully explicit annotations are desired.
 * `ALLOW_FINAL_FIELDS_AS_MUTATORS` (default: true) (since [2.2](../../../jackson/Jackson-Release-2.2)): Feature that determines whether member fields declared as 'final' may be auto-detected to be used mutators (used to change value of the logical property) or not
