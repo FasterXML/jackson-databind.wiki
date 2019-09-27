@@ -54,6 +54,8 @@ Settings can be divided in couple of loose categories, as follows.
     * If enabled, the bean properties will be matched using their lower-case equivalents, meaning that any case-combination (incoming and matching names are canonicalized by lower-casing) should work.
     * Note that there is additional performance overhead since incoming property names need to be lower-cased before comparison, for cases where there are upper-case letters. Overhead is more significant if non-lower-case characters are included (i.e. name needs to be changed on the fly)
 * `ACCEPT_CASE_INSENSITIVE_VALUES` (default: false) (since [2.10](../../jackson/wiki/Jackson-Release-2.10)
+* `ALLOW_EXPLICIT_PROPERTY_RENAMING` (default: false) (since [2.7](../../jackson/wiki/Jackson-Release-2.7)
+    * Feature that when enabled will allow explicitly named properties (i.e., fields or methods annotated with `@com.fasterxml.jackson.annotation.JsonProperty` ("explicitName")) to be re-named by a `PropertyNamingStrategy`, if one is configured.
 * `USE_STD_BEAN_NAMING` (default: false) (since [2.5](../../jackson/wiki/Jackson-Release-2.5): Feature that may be enabled to enforce strict compatibility with Bean name introspection, instead of slightly different mechanism Jackson defaults to.
     * Specific difference is that Jackson always lower cases leading upper-case letters, so "getURL()" becomes "url" property; whereas standard Bean naming **only** lower-cases the first letter if it is NOT followed by another upper-case letter (so "getURL()" would result in "URL" property).
 
