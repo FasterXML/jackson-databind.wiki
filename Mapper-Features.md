@@ -61,8 +61,9 @@ Settings can be divided in couple of loose categories, as follows.
 
 ## Other
 
-* `USE_STATIC_TYPING` (default: false)
+* `ALLOW_COERCION_OF_SCALARS` (default: true) (since [2.9](../../jackson/wiki/Jackson-Release-2.9)
 * `DEFAULT_VIEW_INCLUSION` (default: true)
 * `IGNORE_DUPLICATE_MODULE_REGISTRATIONS` (default: true): Feature that determines whether multiple registrations of same module should be ignored or not
     * if enabled, only the first registration call results in module being called, and possible duplicate calls are silently ignored; if disabled, no checking is done and all registration calls are dispatched to module.
 * `USE_BASE_TYPE_AS_DEFAULT_IMPL` (default: false) (since [2.10](../../jackson/wiki/Jackson-Release-2.10) 
+* `USE_STATIC_TYPING` (default: false)
