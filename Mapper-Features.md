@@ -49,7 +49,7 @@ Settings can be divided in couple of loose categories, as follows.
     * Note that this is just the default behavior, and can be overridden by explicit overrides in classes, for example with `@JsonPropertyOrder`
 * `USE_WRAPPER_NAME_AS_PROPERTY_NAME` (default: false) (since [2.2](http://wiki.fasterxml.com/JacksonRelease22)): Feature that can be enabled to make property names be overridden by wrapper name (usually detected with annotations as defined by {@link AnnotationIntrospector#findWrapperName}. If enabled, all properties that have associated non-empty Wrapper name will use that wrapper name instead of property name.
     * If disabled, wrapper name is only used for wrapping (if anything).
-* `ACCEPT_CASE_INSENSITIVE_ENUMS` (default: false) (since [2.10](../../jackson/wiki/Jackson-Release-2.10)
+* `ACCEPT_CASE_INSENSITIVE_ENUMS` (default: false) (since [2.9](../../jackson/wiki/Jackson-Release-2.9))
 * `ACCEPT_CASE_INSENSITIVE_PROPERTIES` (default: false) (since [2.5](../../jackson/wiki/Jackson-Release-2.5): Feature that will allow for more forgiving deserialization of incoming JSON.
     * If enabled, the bean properties will be matched using their lower-case equivalents, meaning that any case-combination (incoming and matching names are canonicalized by lower-casing) should work.
     * Note that there is additional performance overhead since incoming property names need to be lower-cased before comparison, for cases where there are upper-case letters. Overhead is more significant if non-lower-case characters are included (i.e. name needs to be changed on the fly)
