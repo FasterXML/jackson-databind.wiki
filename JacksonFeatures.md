@@ -20,7 +20,7 @@ Both Serialization and Deserialization features may, however, be configured by c
 ObjectWriter w = mapper.write(SerializationFeature.WRAP_ROOT_VALUE);
 ObjectWriter w2 = w.without(SerializationFeature.WRITE_DURATIONS_AS_TIMESTAMPS);
 ObjectReader r = mapper.reader(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS);
-ObjectReader r2 = r2.with(DeserializationFeature.USE_JAVA_ARRAY_FOR_JSON_ARRAY)
+ObjectReader r2 = r.with(DeserializationFeature.USE_JAVA_ARRAY_FOR_JSON_ARRAY)
    .without(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
 ```
 
