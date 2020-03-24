@@ -18,6 +18,7 @@ Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LIC
 
 ### 2.x
 
+* [2.11 (rc1)](http://FasterXML.github.com/jackson-databind/javadoc/2.11.rc/) (NOTE: pre-release/release candidate)
 * [2.10](http://FasterXML.github.com/jackson-databind/javadoc/2.10/)
 * [2.9](http://FasterXML.github.com/jackson-databind/javadoc/2.9/)
 * [[2.8 | http://FasterXML.github.com/jackson-databind/javadoc/2.8/]]
@@ -25,10 +26,10 @@ Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LIC
 * [[2.6 | http://FasterXML.github.com/jackson-databind/javadoc/2.6/]]
 * [[2.5 | http://FasterXML.github.com/jackson-databind/javadoc/2.5/]]
 * [[2.4 | http://FasterXML.github.com/jackson-databind/javadoc/2.4/]]
-* [[2.3 | http://FasterXML.github.com/jackson-databind/javadoc/2.3.0/]]
-* [[2.2 | http://FasterXML.github.com/jackson-databind/javadoc/2.2.0/]]
-* [[2.1 | http://FasterXML.github.com/jackson-databind/javadoc/2.1.0/]]
-* [[2.0 | http://FasterXML.github.com/jackson-databind/javadoc/2.0.6/]]
+* [[2.3 | http://FasterXML.github.com/jackson-databind/javadoc/2.3/]]
+* [[2.2 | http://FasterXML.github.com/jackson-databind/javadoc/2.2/]]
+* [[2.1 | http://FasterXML.github.com/jackson-databind/javadoc/2.1/]]
+* [[2.0 | http://FasterXML.github.com/jackson-databind/javadoc/2.0/]]
 
 ### 1.x
 
