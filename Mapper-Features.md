@@ -53,16 +53,20 @@ Settings can be divided in couple of loose categories, as follows.
 * `ACCEPT_CASE_INSENSITIVE_PROPERTIES` (default: false) (since [2.5](../../jackson/wiki/Jackson-Release-2.5): Feature that will allow for more forgiving deserialization of incoming JSON.
     * If enabled, the bean properties will be matched using their lower-case equivalents, meaning that any case-combination (incoming and matching names are canonicalized by lower-casing) should work.
     * Note that there is additional performance overhead since incoming property names need to be lower-cased before comparison, for cases where there are upper-case letters. Overhead is more significant if non-lower-case characters are included (i.e. name needs to be changed on the fly)
-* `ACCEPT_CASE_INSENSITIVE_VALUES` (default: false) (since [2.10](../../jackson/wiki/Jackson-Release-2.10)
-* `ALLOW_EXPLICIT_PROPERTY_RENAMING` (default: false) (since [2.7](../../jackson/wiki/Jackson-Release-2.7)
+* `ACCEPT_CASE_INSENSITIVE_VALUES` (default: false) (since [2.10](../../jackson/wiki/Jackson-Release-2.10))
+* `ALLOW_EXPLICIT_PROPERTY_RENAMING` (default: false) (since [2.7](../../jackson/wiki/Jackson-Release-2.7))
     * Feature that when enabled will allow explicitly named properties (i.e., fields or methods annotated with `@com.fasterxml.jackson.annotation.JsonProperty` ("explicitName")) to be re-named by a `PropertyNamingStrategy`, if one is configured.
-* `USE_STD_BEAN_NAMING` (default: false) (since [2.5](../../jackson/wiki/Jackson-Release-2.5): Feature that may be enabled to enforce strict compatibility with Bean name introspection, instead of slightly different mechanism Jackson defaults to.
+* `USE_STD_BEAN_NAMING` (default: false) (since [2.5](../../jackson/wiki/Jackson-Release-2.5)): Feature that may be enabled to enforce strict compatibility with Bean name introspection, instead of slightly different mechanism Jackson defaults to.
     * Specific difference is that Jackson always lower cases leading upper-case letters, so "getURL()" becomes "url" property; whereas standard Bean naming **only** lower-cases the first letter if it is NOT followed by another upper-case letter (so "getURL()" would result in "URL" property).
 
 ## Other
 
 * `ALLOW_COERCION_OF_SCALARS` (default: true) (since [2.9](../../jackson/wiki/Jackson-Release-2.9))
+    * Feature that determines whether coercions from secondary representations are allowed for simple non-textual scalar types: numbers and booleans. This includes `primitive` types and their wrappers, but excludes `java.lang.String` (always allowed) and date/time types (not allowed)
+    * As an example, if enabled, JSON String value "1.25" could be bound to `java.lang.double` value; but if feature disabled, an exception would occur
 * `DEFAULT_VIEW_INCLUSION` (default: true)
+    * Feature that determines whether properties that have no view annotations are included in JSON serialization views (see `@com.fasterxml.jackson.annotation.JsonView` details on JSON Views).
+    * If enabled, non-annotated properties will be included; when disabled, they will be excluded. So this feature changes between "opt-in" (feature disabled) and "opt-out" (feature enabled) modes.
 * `IGNORE_DUPLICATE_MODULE_REGISTRATIONS` (default: true): Feature that determines whether multiple registrations of same module should be ignored or not
     * if enabled, only the first registration call results in module being called, and possible duplicate calls are silently ignored; if disabled, no checking is done and all registration calls are dispatched to module.
 * `IGNORE_MERGE_FOR_UNMERGEABLE` (default: true) (since [2.9](../../jackson/wiki/Jackson-Release-2.9))
