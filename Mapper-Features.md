@@ -70,5 +70,12 @@ Settings can be divided in couple of loose categories, as follows.
 * `IGNORE_DUPLICATE_MODULE_REGISTRATIONS` (default: true): Feature that determines whether multiple registrations of same module should be ignored or not
     * if enabled, only the first registration call results in module being called, and possible duplicate calls are silently ignored; if disabled, no checking is done and all registration calls are dispatched to module.
 * `IGNORE_MERGE_FOR_UNMERGEABLE` (default: true) (since [2.9](../../jackson/wiki/Jackson-Release-2.9))
-* `USE_BASE_TYPE_AS_DEFAULT_IMPL` (default: false) (since [2.10](../../jackson/wiki/Jackson-Release-2.10) 
+* `USE_BASE_TYPE_AS_DEFAULT_IMPL` (default: false) (since [2.10](../../jackson/wiki/Jackson-Release-2.10))
 * `USE_STATIC_TYPING` (default: false)
+* `BLOCK_UNSAFE_POLYMORPHIC_BASE_TYPES` (default: false) (since [2.11](../../jackson/wiki/Jackson-Release-2.11))
+    * Setting that may be enabled to reconfigure *default* `com.fasterxml.jackson.databind.jsontype.PolymorphicTypeValidator` used by legacy `ObjectMapper.enableDefaultTyping()` methods as well as default used for annotation-based polymorphic handling so that it uses `com.fasterxml.jackson.databind.jsontype.DefaultBaseTypeLimitingValidator`.
+    * This will block use of a set of "unsafe" base types such as {@link java.lang.Object} through methods that do not require passing of explicit `com.fasterxml.jackson.databind.jsontype.PolymorphicTypeValidator`.
+    * It is still possible to override actual validator used; this only affects default settings.
+    * Enabling of this setting is *strongly recommended* for security reasons
+    * Feature is disabled by default in 2.x for backwards compatibility reasons: but enabled behavior will become default in 3.0.
+
