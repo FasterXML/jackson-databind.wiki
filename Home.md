@@ -18,18 +18,18 @@ Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LIC
 
 ### 2.x
 
-* [2.11 (rc1)](http://FasterXML.github.com/jackson-databind/javadoc/2.11.rc1/) (NOTE: pre-release/release candidate)
+* [2.11](http://FasterXML.github.com/jackson-databind/javadoc/2.11/)
 * [2.10](http://FasterXML.github.com/jackson-databind/javadoc/2.10/)
 * [2.9](http://FasterXML.github.com/jackson-databind/javadoc/2.9/)
-* [[2.8 | http://FasterXML.github.com/jackson-databind/javadoc/2.8/]]
-* [[2.7 | http://FasterXML.github.com/jackson-databind/javadoc/2.7/]]
-* [[2.6 | http://FasterXML.github.com/jackson-databind/javadoc/2.6/]]
-* [[2.5 | http://FasterXML.github.com/jackson-databind/javadoc/2.5/]]
-* [[2.4 | http://FasterXML.github.com/jackson-databind/javadoc/2.4/]]
-* [[2.3 | http://FasterXML.github.com/jackson-databind/javadoc/2.3/]]
-* [[2.2 | http://FasterXML.github.com/jackson-databind/javadoc/2.2/]]
-* [[2.1 | http://FasterXML.github.com/jackson-databind/javadoc/2.1/]]
-* [[2.0 | http://FasterXML.github.com/jackson-databind/javadoc/2.0/]]
+* [2.8](http://FasterXML.github.com/jackson-databind/javadoc/2.8/)
+* [2.7](http://FasterXML.github.com/jackson-databind/javadoc/2.7/)
+* [2.6](http://FasterXML.github.com/jackson-databind/javadoc/2.6/)
+* [2.5](http://FasterXML.github.com/jackson-databind/javadoc/2.5/)
+* [2.4](http://FasterXML.github.com/jackson-databind/javadoc/2.4/)
+* [2.3](http://FasterXML.github.com/jackson-databind/javadoc/2.3/)
+* [2.2](http://FasterXML.github.com/jackson-databind/javadoc/2.2/)
+* [2.1](http://FasterXML.github.com/jackson-databind/javadoc/2.1/)
+* [2.0](http://FasterXML.github.com/jackson-databind/javadoc/2.0/)
 
 ### 1.x
 
@@ -39,7 +39,6 @@ Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LIC
 
 ## External
 
-* [FasterXML Jackson Wiki](http://wiki.fasterxml.com/JacksonHome) has documentation for all Jackson 1.x modules (much of which is still relevant for 2.x as well)
 * [CowTalk Blog](http://cowtowncoder.com/blog/blog.html) has many Jackson-related entries
 
 ## Download
@@ -50,7 +49,8 @@ The most convenient method for using Jackson is to use Maven repositories and bu
 
 Note: designation in parenthesis indicates whether new patch releases may be issued for branch -- typically we try to keep 2 open branches.
 
-* [2.10.0](http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.10.0/jackson-databind-2.10.0.jar) (26-Sep-2019) (open branch) 
+* [2.11.0](http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.11.0/jackson-databind-2.11.0.jar) (26-Apr-2020) (open branch) 
+* [2.10.3](http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.10.3/jackson-databind-2.10.3.jar) (03-Mar-2020) (open branch) 
 * [2.9.10](http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.9.10/jackson-databind-2.9.10.jar) (September 2019) (open branch)
 * [2.8.9](http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.8.9/jackson-databind-2.8.9.jar) (12-Jun-2017) (closed branch)
 * [2.7.9](http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.7.9/jackson-databind-2.7.9.jar) (04-Feb-2017) (closed branch)
