@@ -25,13 +25,17 @@ Settings can be divided in couple of loose categories, as follows.
 * `AUTO_DETECT_SETTERS` (default: true)
 * `REQUIRE_SETTERS_FOR_GETTERS` (default:  false)
 * `USE_GETTERS_AS_SETTERS` (default: true)
-* `INFER_CREATOR_FROM_CONSTRUCTOR_PROPERTIES` (default: true`) (since [2.9](../../../jackson/Jackson-Release-29))
+* `INFER_CREATOR_FROM_CONSTRUCTOR_PROPERTIES` (default: true) (since [2.9](../../../jackson/Jackson-Release-2.9))
 * `INFER_PROPERTY_MUTATORS` (default: true) (since [2.2](../../../jackson/Jackson-Release-2.2))
     * If enabled, mutators (field or setter used for changing POJO property value) may be inferred: that is, un-annotated, not-visible field or setter can be considered mutator if (and only if!) there is a fully visible or explicitly annotated (`@JsonProperty`) accessor (getter or field) with same logical name.
     * Enabled by default for convenience: may be disabled if fully explicit annotations are desired.
 * `ALLOW_FINAL_FIELDS_AS_MUTATORS` (default: true) (since [2.2](../../../jackson/Jackson-Release-2.2)): Feature that determines whether member fields declared as 'final' may be auto-detected to be used mutators (used to change value of the logical property) or not
     * If enabled, 'final' access modifier has no effect, and such fields may be detected according to usual visibility and inference rules; if disabled, such fields are NOT used as mutators except if explicitly annotated for such use.
     * Feature is enabled by default, for backwards compatibility reasons.
+* * `ALLOW_VOID_VALUED_PROPERTIES` (default: false (2.x)) (since [2.12](../../../jackson/Jackson-Release-2.12))
+    * Feature that determines whether nominal property type of `Void` is allowed for Getter methods to indicate `null` valued pseudo-property or not.
+    * If enabled, such properties are recognized (mostly to support use by some code generation frameworks, non-Java JVM languages like Kotlin, Scala); if disabled, such property accessors (or at least getters) are ignored.
+    * Feature is disabled by default in Jackson 2.x, for backwards compatibility reasons; will be enabled in 3.0
 
 ## Reflection, access
 
