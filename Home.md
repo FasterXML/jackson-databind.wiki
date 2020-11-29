@@ -18,6 +18,7 @@ Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LIC
 
 ### 2.x
 
+* [2.12](http://FasterXML.github.com/jackson-databind/javadoc/2.12/)
 * [2.11](http://FasterXML.github.com/jackson-databind/javadoc/2.11/)
 * [2.10](http://FasterXML.github.com/jackson-databind/javadoc/2.10/)
 * [2.9](http://FasterXML.github.com/jackson-databind/javadoc/2.9/)
@@ -49,7 +50,8 @@ The most convenient method for using Jackson is to use Maven repositories and bu
 
 Note: designation in parenthesis indicates whether new patch releases may be issued for branch -- typically we try to keep 2 open branches.
 
-* [2.11.3](http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.11.3/jackson-databind-2.11.3.jar) (02-Oct-2020) (open branch) 3
+* [2.12.0](http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.12.0/jackson-databind-2.12.0.jar) (29-Nov-2020) (open branch)
+* [2.11.3](http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.11.3/jackson-databind-2.11.3.jar) (02-Oct-2020) (open branch)
 * [2.10.5](http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.10.5/jackson-databind-2.10.5.jar) (21-Jul-2020) (open branch) 
 * [2.9.10](http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.9.10/jackson-databind-2.9.10.jar) (September 2019) (open branch, until December 31, 2020)
 * [2.8.9](http://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.8.9/jackson-databind-2.8.9.jar) (12-Jun-2017) (closed branch)
