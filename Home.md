@@ -36,7 +36,7 @@ Project is licensed under Apache License 2.0 (http://www.apache.org/licenses/LIC
 
 (note: Jackson 1.x did NOT separate javadocs by component, so this includes ALL parts, streaming parser, mapper/databind, extensions)
 
-* [1.9](http://FasterXML.github.com/jackson-databind/javadoc/1.9/)
+* [1.9](http://FasterXML.github.io/jackson-databind/javadoc/1.9/)
 
 ## External
 
