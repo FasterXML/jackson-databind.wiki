@@ -15,7 +15,7 @@ Project is licensed under Apache License 2.0 (https://www.apache.org/licenses/LI
     * [SerializationFeature](Serialization-Features)
     * [DatatypeFeature](DatatypeFeatures) (2.14+)
          * [EnumFeature](EnumFeatures)
-         * [JsonNodeFeature](JsonNodeFeatures
+         * [JsonNodeFeature](JsonNodeFeatures)
 
 ## Javadocs
 
