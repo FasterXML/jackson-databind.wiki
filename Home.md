@@ -10,9 +10,12 @@ Project is licensed under Apache License 2.0 (https://www.apache.org/licenses/LI
 
 * [Databind-specific annotations](Databind-Annotations) (beyond core annotations)
 * On/off features:
-    * [Mapper](Mapper-Features)
-    * [Deserialization](Deserialization-Features)
-    * [Serialization](Serialization-Features)
+    * [MapperFeature](Mapper-Features)
+    * [DeserializationFeature](Deserialization-Features)
+    * [SerializationFeature](Serialization-Features)
+    * [DatatypeFeature](DatatypeFeatures) (2.14+)
+         * [EnumFeature](EnumFeatures)
+         * [JsonNodeFeature](JsonNodeFeatures
 
 ## Javadocs
 
