@@ -19,29 +19,8 @@ Project is licensed under Apache License 2.0 (https://www.apache.org/licenses/LI
 
 ## Javadocs
 
-### 2.x
-
-* [2.14](https://fasterxml.github.io/jackson-databind/javadoc/2.14/)
-* [2.13](https://fasterxml.github.io/jackson-databind/javadoc/2.13/)
-* [2.12](https://fasterxml.github.io/jackson-databind/javadoc/2.12/)
-* [2.11](https://fasterxml.github.io/jackson-databind/javadoc/2.11/)
-* [2.10](https://fasterxml.github.io/jackson-databind/javadoc/2.10/)
-* [2.9](https://fasterxml.github.io/jackson-databind/javadoc/2.9/)
-* [2.8](https://fasterxml.github.io/jackson-databind/javadoc/2.8/)
-* [2.7](https://fasterxml.github.io/jackson-databind/javadoc/2.7/)
-* [2.6](https://fasterxml.github.io/jackson-databind/javadoc/2.6/)
-* [2.5](https://fasterxml.github.io/jackson-databind/javadoc/2.5/)
-* [2.4](https://fasterxml.github.io/jackson-databind/javadoc/2.4/)
-* [2.3](https://fasterxml.github.io/jackson-databind/javadoc/2.3/)
-* [2.2](https://fasterxml.github.io/jackson-databind/javadoc/2.2/)
-* [2.1](https://fasterxml.github.io/jackson-databind/javadoc/2.1/)
-* [2.0](https://fasterxml.github.io/jackson-databind/javadoc/2.0/)
-
-### 1.x
-
-(note: Jackson 1.x did NOT separate javadocs by component, so this includes ALL parts, streaming parser, mapper/databind, extensions)
-
-* [1.9](http://FasterXML.github.io/jackson-databind/javadoc/1.9/)
+* v2.x Javadoc for [jackson-databind](https://www.javadoc.io/doc/com.fasterxml.jackson.core/jackson-databind/latest)
+* v1.x Javadoc for [jackson-mapper-asl](https://www.javadoc.io/doc/org.codehaus.jackson/jackson-mapper-asl/1.9.13) (previous name for this component)
 
 ## External
 
