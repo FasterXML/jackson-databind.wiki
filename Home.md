@@ -19,7 +19,7 @@ Project is licensed under Apache License 2.0 (https://www.apache.org/licenses/LI
 
 ### Developer-oriented
 
-* [(Json)Deserializer Discovery](Deserializer-Discovery)
+* [(Json)Deserializer Discovery (Jackson 2.x)](Deserializer-Discovery-2.x)
 
 ## Javadocs
 
