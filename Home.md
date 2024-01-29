@@ -17,6 +17,10 @@ Project is licensed under Apache License 2.0 (https://www.apache.org/licenses/LI
          * [EnumFeature](EnumFeatures)
          * [JsonNodeFeature](JsonNodeFeatures)
 
+### Developer-oriented
+
+* [(Json)Deserializer Discovery](Deserializer-Discovery)
+
 ## Javadocs
 
 * v2.x Javadoc for [jackson-databind](https://www.javadoc.io/doc/com.fasterxml.jackson.core/jackson-databind/latest)
