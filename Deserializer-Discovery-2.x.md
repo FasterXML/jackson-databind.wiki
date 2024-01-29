@@ -1,6 +1,7 @@
 # Discovering POJO Deserializers in Jackson 2.x
 
 This page describes the process of discovering `JsonDeserializer`s for POJO (aka Bean) types in Jackson 2.x
+It serves as the background/context for low-level POJO Property Introspection document (TO BE WRITTEN).
 
 ## General
 
