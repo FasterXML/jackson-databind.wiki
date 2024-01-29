@@ -36,6 +36,9 @@ Settings can be divided in couple of loose categories, as follows.
     * Feature that determines whether nominal property type of `Void` is allowed for Getter methods to indicate `null` valued pseudo-property or not.
     * If enabled, such properties are recognized (mostly to support use by some code generation frameworks, non-Java JVM languages like Kotlin, Scala); if disabled, such property accessors (or at least getters) are ignored.
     * Feature is disabled by default in Jackson 2.x, for backwards compatibility reasons; will be enabled in 3.0
+* `ALLOW_IS_GETTERS_FOR_NON_BOOLEAN` (default: {@code false}) (since [2.14](../../../jackson/Jackson-Release-2.14))
+    * Feature that determines where getters with is-Prefix are detected for non-{@code boolean} return types; if disabled only methods that return {@code boolean} or {@code Boolean} qualify as "is-getters".
+    * Specifically added to support Kotlin properties
 
 ## Reflection, access
 
