@@ -34,7 +34,7 @@ Either way method like `findRootValueDeserializer()` is called; and this is the 
 
 ### DeserializationContext to DeserializerCache
 
-Big part of actual discovery is handled by `DeserializerCache`: the main entry point is method `findValueDeserializer()`.
+Big part of actual discovery is handled by `DeserializerCache`: the main entry point is method `findRootValueDeserializer()` (or one of alternatives).
 It will not only handle caching of constructed and resolved (but not contextualized) deserializers but also:
 
 1. Mapping of `abstract` Java types (as well as `Map` and `Collection` types) into concrete (for `abstract`) and default (`Map`, `Collection`) implementation types
@@ -51,7 +51,7 @@ and last but not least:
 
 ### DeserializerCache to DeserializerFactory
 
-With given target `JavaType` and introspected `BeanDescription`, cache will call one of following methods of `DeserializerFactory` (selected in following order)
+With given target `JavaType` and introspected `BeanDescription`, `DeserializerCache` will call one of following methods of `DeserializerFactory` (selected in following order)
 
 1. `createEnumDeserializer()` (if `JavaType.isEnumType()` returns `true`)
 2. `createArrayDeserializer()` (`JavaType.isArrayType()`)
@@ -61,12 +61,20 @@ With given target `JavaType` and introspected `BeanDescription`, cache will call
 6. `createTreeDeserializer()` for `JsonNode` (and subtypes)
 7. `createBeanDeserializer()` if none of above matches
 
-We will focus on the last case, in which general POJO (aka "Bean") deserializers are constructed.
+We will focus on the last case, in which general POJO (aka "Bean") deserializer is constructed.
 
 ### DeserializerFactory
 
 Actual `DeserializerFactory` used is `BeanDeserializerFactory`, which extends `BasicDeserializerFactory` (which implements `DeserializerFactory` except for `createBeanDeserializer()`).
 
-Here we will focus on `BeanDeserializerFactory.createBeanDeserializer()` implementation.
+Here we will focus on `BeanDeserializerFactory.createBeanDeserializer()` implementation: it will
+
+1. Look for custom `JsonDeserializer` registration (by `Module`s) (which are registered as `Deserializers` implementation): if any register, call `Deserializers.findBeanDeserializer()`
+2. If no custom deserializer found, and target type is `Throwable` (or subtype), call `buildThrowableDeserializer()` to construct specialized variant of `BeanDeserializer`
+3. Otherwise if target type is `abstract`, call `materializeAbstractType()` which may provide deserializer (typically by one of registered modules such as `MrBeanModule`)
+4. If no deserializer found yet, see if one of "standard" deserializers -- ones handling recognized JDK types (other than Enum/Array/Collection(Like)/Map(Like) types that are handled by different factory methods) -- and if so, construct one
+
+And ultimately if nothing is found, call actual `buildBeanDeserializer()` method with context, type and `BeanDescription`.
+
 
 
