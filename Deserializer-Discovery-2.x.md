@@ -76,5 +76,13 @@ Here we will focus on `BeanDeserializerFactory.createBeanDeserializer()` impleme
 
 And ultimately if nothing is found, call actual `buildBeanDeserializer()` method with context, type and `BeanDescription`.
 
+## Detailed Call Path for producing BeanDeserializer
+
+High-level description has many branches off for different cases other than producing a standard POJO Deserializer (named `BeanDeserializer` for historic reasons).
+But let's focus on specific call path/sequence that results in a new `BeanDeserializer`
+
+### Entry: `DeserializationContext.findRootValueDeserializer`
+
+
 
 
