@@ -1,10 +1,10 @@
 # Discovering Deserializers in Jackson 2.x
 
-This page describes the process of discovering {@code JsonDeserializer}s in Jackson 2.x
+This page describes the process of discovering `JsonDeserializer`s in Jackson 2.x
 
 ## General
 
-{@code JsonDeserializer}s are needed for reading JSON (and other supported formats) from {@code JsonParser} and constructing desired Java Objects. Discovery process is initiated by 3 entities:
+`JsonDeserializer`s are needed for reading JSON (and other supported formats) from `JsonParser` and constructing desired Java Objects. Discovery process is initiated by 3 entities:
 
 1. `ObjectMapper` to locate deserializer to use for target type indicated for `readValue()` method (and `readValues()`, `convertValue()`)
 2. `ObjectReader` (similar to `ObjectMapper`)
