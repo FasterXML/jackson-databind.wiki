@@ -154,8 +154,11 @@ Processing for all `createXxxDeserializer()` methods consists of following seque
 1. Check if there is Module-provided implementation (by calling matching callback method via `Deserializers` modules registers with `DeserializerFactory`); if so, return
 2. (for Structured types like Arrays, `Collection` (and "CollectionLike"), `Map` (and "MapLike")) Discover content type, fetch content deserializer if available (via annotations, or static type) -- if not, will be left for Contextualization to provide
 3. Construct Standard deserializer
-4. Allow `Module`s to modify resulting deserializer via registered `BeanDeserializerModifier`, type dependant method like `modifyEnumDeserializer()` if processing `createEnumDeserializer()`.
+4. Allow `Module`s to modify resulting deserializer via registered `BeanDeserializerModifier`: type-dependant method like `modifyEnumDeserializer()` is called after constructing deserializer with a call to `createEnumDeserializer()` and so on.
 
 ### `BeanDeserializerFactory.createBeanDeserializer()`
+
+Of all actual factory methods -- all but one of which is defined in `BasicDeserializerFactory`, the most interesting is `createBeanDeserializer()` (defined in `BeanDeserializerFactory`).
+It uses all information contained in `[Basic]BeanDescription` to figure out exact details of how to deserialize contents of the matching POJO type (class).
 
 ---- TO BE COMPLETED -----
