@@ -111,10 +111,51 @@ This is where most of the magic is found:
 1. First, `abstract` and `Collection` and `Map` types are mapped (to "concrete" and "default" types, respectively)
 2. Once we have likely type to use, `BeanDescription` is obtained via Property Introspection through `DeserializationConfig.introspect(JavaType)` method (which in turn calls `ClassIntrospector.forDeserialization()` method)
    * !!! This is where **Property Introspection** occurs !!!
+   * Actual implementation type will be `BasicBeanDescription`
 3. Once we have `BeanDescription`, we check if a Class-Annotated deserializer is found (by call to `findDeserializerFromAnnotation()`) and if so, create instance and return it. Check is made by a call to 
     * Annotation checked is `@JsonDeserialize(using = DESER_IMPL.class)`, but lookup is via configured `AnnotationIntrospector`
-4. 
+4. Otherwise annotations are checked to see if type mapping is needed (from more generic to more specialized type), via call to `modifyTypeByAnnotation()`
+    * Annotation check is `@JsonDeserialize(as = SUBTYPE.class)`, via `AnnotationIntrospector.refineDeserializationType()` (which can refine main type itself as well as Content/Element types for `Collection` and `Map` types; as well as Key type for `Map`s)
+    * If type refinement (to more specific type) occurs, Property Introspection needs to be re-done for the new type -- that is, a new `BeanDescription` is introspected.
+5. Check is made to see if we have Builder-style deserializer (`@JsonDeserialize(builder = BUILDER_IMPL.class)`)
+    * Check is via `BeanDescription.findPOJOBuilder()`
+    * If builder-style construction found, `DeserializerFactory.createBuilderBasedDeserializer()` is called to construct deserializer
+6. If none found so far, check is made (via `BeanDescription.findDeserializationConverter()`) to see if `@JsonDeserialize(converter = CONVERTER_IMPL.class)` is found; if so, a `StdConvertingDeserializer` is constructed and returned
+7. Otherwise, if none of above results in a `JsonDeserializer` being constructed, `_createDeserializer2()` is called.
 
---- TO BE COMPLETED ---
+### `DeserializerCache._createDeserializer2()`
 
+This method will create "regular" deserializers of 3 main types:
 
+1. Module-provided deserializers (both shared 3rd party modules and application-provided "custom" modules)
+2. Standard JDK type deserializers like `StringDeserializer` and `ObjectArrayDeserializer`
+3. POJO (aka Bean) deserializers (`BeanDeserializer`)
+
+Construction is delegated to `DeserializerFactory` (API), implementation of which is `BeanDeserializerFactory` (which extends `BasicDeserializerFactory`, which implements most of `DeserializerFactory`).
+
+Factory methods in `DeserializerFactory` and callback methods in `Deserializers` (API provided by `Module`s to provide custom deserializers) are divided into in about 10 different types. Specifically, `DeserializerFactory` exposes following methods to call, checked in specified order:
+
+* `createEnumDeserializer()` (if target type's `JavaType.isEnumType()` returns true)
+* `createArrayDeserializer()` (`JavaType.isArrayType()`)
+* `createMapDeserializer()` / `createMapLikeDeserializer()` (for true `java.util.Map` types / "Map-like" type such as Scala Maps that work like Maps but do not implement `java.util.Map`)
+* `createCollectionDeserializer()` / `createCollectionLikeDeserializer()` (for true `java.util.Collection` / "Collection-like", for Scala Collections etc)
+* `createReferenceDeserializer()` (`JavaType.isReferenceType()`: true for JDK `AtomicReference`, JDK8+/Guava `Optional`, Scala `Option`)
+* `createTreeDeserializer()` (for `JsonNode` and its subtypes)
+* `createBeanDeserializer()` for everything else
+
+Of these, all but last method are implemented by `BasicDeserializerFactory`: the last method is implemented by `BeanDeserializerFactory`.
+
+### `DeserializerFactory.createXxxDeserializer()`
+
+`DeserializerFactory` is configured with access to callbacks `Module`s implement to provide custom deserializer implementations (this is case (1)); mapping to standard JDK type deserializers (case (2)); and method for actually construction `BeanDeserializer`s otherwise (case (3)).
+
+Processing for all `createXxxDeserializer()` methods consists of following sequence:
+
+1. Check if there is Module-provided implementation (by calling matching callback method via `Deserializers` modules registers with `DeserializerFactory`); if so, return
+2. (for Structured types like Arrays, `Collection` (and "CollectionLike"), `Map` (and "MapLike")) Discover content type, fetch content deserializer if available (via annotations, or static type) -- if not, will be left for Contextualization to provide
+3. Construct Standard deserializer
+4. Allow `Module`s to modify resulting deserializer via registered `BeanDeserializerModifier`, type dependant method like `modifyEnumDeserializer()` if processing `createEnumDeserializer()`.
+
+### `BeanDeserializerFactory.createBeanDeserializer()`
+
+---- TO BE COMPLETED -----
