@@ -92,11 +92,28 @@ MyValue value = mapper.readValue(jsonInput, MyValue.class);
 ```
 
 we will get a call to `DeserializationContext` method `findRootValueDeserializer()`.
-This will `DeserializerCache.findValueDeserializer()` which will try to locate a deserializer already created, and if failing to do so (which is the case the first time it gets called, like above), proceed with discovery and construction of needed deserializer. After deserializer has been returned, it will be contextualized if necessary (by a call to `ContextualDeserializer.createContextual()` -- we will not be going through contextualization process here).
+This will call `DeserializerCache.findValueDeserializer()` which will try to locate a deserializer already created, and if failing to do so (which is the case the first time it gets called like above), proceed with discovery and construction of needed deserializer. After deserializer has been returned, it will be contextualized as necessary (by a call to `ContextualDeserializer.createContextual()` -- we will not be going through contextualization process here).
 
 ### `DeserializerCache.findValueDeserializer()`
 
-First thing done in this method is to look for already cached deserializers (see `_findCachedDeserializer()`); there is nothing specifal here. 
+1. First thing done in this method is to look for already cached deserializers (see `_findCachedDeserializer()`; nothing special here).
+2. Assuming no cached deserializer is found, method `_createAndCacheValueDeserializer()` is called
+    * `_createAndCacheValueDeserializer()` handles synchronization aspects (by keeping track of in-process deserializers in its `_incompleteDeserializers` Map), but it calls `_createAndCache2()` for further processing.
+3. `_createAndCache2()` will:
+    * delegate actual construction further to `_createDeserializer()` (which is covered in next section)
+    * trigger deserializer (dependency) resolution if deserializer implements `ResolvableDeserializer` (in which case its `resolve()` method is called)
+    * add deserializer into `_cachedDeserializers` if (but only if!) it is eligible for caching
+
+### `DeserializerCache._createDeserializer()`
+
+This is where most of the magic is found:
+
+1. First, `abstract` and `Collection` and `Map` types are mapped (to "concrete" and "default" types, respectively)
+2. Once we have likely type to use, `BeanDescription` is obtained via Property Introspection through `DeserializationConfig.introspect(JavaType)` method (which in turn calls `ClassIntrospector.forDeserialization()` method)
+   * !!! This is where **Property Introspection** occurs !!!
+3. Once we have `BeanDescription`, we check if a Class-Annotated deserializer is found (by call to `findDeserializerFromAnnotation()`) and if so, create instance and return it. Check is made by a call to 
+    * Annotation checked is `@JsonDeserialize(using = DESER_IMPL.class)`, but lookup is via configured `AnnotationIntrospector`
+4. 
 
 --- TO BE COMPLETED ---
 
