@@ -70,7 +70,7 @@ Actual `DeserializerFactory` used is `BeanDeserializerFactory`, which extends `B
 
 Here we will focus on `BeanDeserializerFactory.createBeanDeserializer()` implementation: it will
 
-1. Look for custom `JsonDeserializer` registration (by `Module`s) (which are registered as `Deserializers` implementation): if any register, call `Deserializers.findBeanDeserializer()`
+1. Look for custom `JsonDeserializer` registration (by `Module`s) (which are registered as `Deserializers` implementation): if any registered, call `Deserializers.findBeanDeserializer()`
 2. If no custom deserializer found, and target type is `Throwable` (or subtype), call `buildThrowableDeserializer()` to construct specialized variant of `BeanDeserializer`
 3. Otherwise if target type is `abstract`, call `materializeAbstractType()` which may provide deserializer (typically by one of registered modules such as `MrBeanModule`)
 4. If no deserializer found yet, see if one of "standard" deserializers -- ones handling recognized JDK types (other than Enum/Array/Collection(Like)/Map(Like) types that are handled by different factory methods) -- and if so, construct one
