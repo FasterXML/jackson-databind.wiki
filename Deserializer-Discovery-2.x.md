@@ -166,3 +166,21 @@ It uses all information contained in `[Basic]BeanDescription` to figure out exac
 
 ## Detailed call path for `[Basic]BeanDescription` introspection
 
+### `BasicClassIntrospector` actions
+
+So, `createDeserializer()` method calls `DeserializationConfig.introspect(JavaType) method: this in turn calls `BasicClassIntrospector.forDeserialization()`:
+
+1. First, a special set of "simple" set of well-known types (primitive `int`, `long`, `Bolean`; matching wrappers; `String`, Jackson `JsonNode`) is checked with `_findStdTypeDesc()`; if matching return pre-resolved description
+2. If not found, `_findStdJdkCollectionDesc()` will handle minimal resolution for simple Collection types like `List`
+3. In the usual case -- and in particular, general purpose POJOs, method `collectProperties()` is called.
+
+`BasicClassIntrospector.collectProperties()`:
+
+1. First gets `AnnotatedClass` via `_resolveAnnotatedClass()` which simply calls `AnnotatedClassResolver.resolve(config, type, r)` -- which in turn constructs `AnnotatedClassResolver` and calls `resolveFully` on it. This does annotation introspection and applies mix-in overlays, if any.
+2. Then it gets appropriate `AccessorNamingStrategy`, depending on whether type is a `Record` or not (Records do not use `get` or `set` prefixes, typically
+3. With these, a `POJOPropertiesCollector` is constructed via helper method `constructPropertyCollector()`.
+ 
+### `POJOPropertiesCollector` actions
+
+
+
