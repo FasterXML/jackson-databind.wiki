@@ -112,6 +112,7 @@ This is where most of the magic is found:
 2. Once we have likely type to use, `BeanDescription` is obtained via Property Introspection through `DeserializationConfig.introspect(JavaType)` method (which in turn calls `ClassIntrospector.forDeserialization()` method)
    * !!! This is where **Property Introspection** occurs !!!
    * Actual implementation type will be `BasicBeanDescription`
+   * See the next section, "Detailed call path for `[Basic]BeanDescription` introspection" for details
 3. Once we have `BeanDescription`, we check if a Class-Annotated deserializer is found (by call to `findDeserializerFromAnnotation()`) and if so, create instance and return it. Check is made by a call to 
     * Annotation checked is `@JsonDeserialize(using = DESER_IMPL.class)`, but lookup is via configured `AnnotationIntrospector`
 4. Otherwise annotations are checked to see if type mapping is needed (from more generic to more specialized type), via call to `modifyTypeByAnnotation()`
@@ -161,4 +162,7 @@ Processing for all `createXxxDeserializer()` methods consists of following seque
 Of all actual factory methods -- all but one of which is defined in `BasicDeserializerFactory`, the most interesting is `createBeanDeserializer()` (defined in `BeanDeserializerFactory`).
 It uses all information contained in `[Basic]BeanDescription` to figure out exact details of how to deserialize contents of the matching POJO type (class).
 
----- TO BE COMPLETED -----
+-----
+
+## Detailed call path for `[Basic]BeanDescription` introspection
+
