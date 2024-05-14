@@ -165,8 +165,18 @@ With that, the logic of `createBeanDeserializer()` is the same for all other `cr
 6. Validate safety aspects wrt polymorphic handling (`_validateSubType()`)
 7. If no implementation found yet and its valid case, call `buildBeanDeserializer()` for actual construction.
 
-### `BeanDeserializerFactory.buildBeanDeserializer()`
+### `BeanDeserializerFactory.buildBeanDeserializer()` (line ~250)
 
+1. Find `ValueInstantiator` with `findValueInstantiator()` -- from annotations if any, otherwise call `BasicDeserializerFactory._constructDefaultValueInstantiator()`
+    * !!! This is where Creator-handling is invoked !!!
+2. Create a `BeanDeserializerBuilder` with call to `constructBeanDeserializerBuilder()` (default impl simply creates one with `BeanDescription` and `DeserializationContext`)
+3. Add properties to builder with `addBeanProps()`
+4. Build actual `BeanDeserializer` by calling `BeanDeserializerBuilder.build()` (or `.buildAbstract()`)
+
+
+### BasicDeserializerFactory._constructDefaultValueInstantiator() (line ~250)
+
+This is finally where we start collection Creators (constructors and factory methods).
 
 -----
 
