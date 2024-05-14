@@ -182,5 +182,5 @@ So, `createDeserializer()` method calls `DeserializationConfig.introspect(JavaTy
  
 ### `POJOPropertiesCollector` actions
 
-
-
+Upon construction, collector is initialized with `AnnotatedClass`, for access to annotated Class, Methods, Fields and Constructors; as well as basic configuration (`MapperConfig`, `JavaType`, `AccessorNamingStrategy`).
+But actual resolution of logical properties is done lazily: most commonly when `POJOPropertiesCollector.getProperties()` is called.
