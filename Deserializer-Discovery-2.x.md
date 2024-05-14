@@ -160,7 +160,20 @@ Processing for all `createXxxDeserializer()` methods consists of following seque
 ### `BeanDeserializerFactory.createBeanDeserializer()`
 
 Of all actual factory methods -- all but one of which is defined in `BasicDeserializerFactory`, the most interesting is `createBeanDeserializer()` (defined in `BeanDeserializerFactory`).
-It uses all information contained in `[Basic]BeanDescription` to figure out exact details of how to deserialize contents of the matching POJO type (class).
+It uses all information contained in `[Basic]BeanDescription` to figure out exact details of how to deserialize contents of the matching POJO type (class); this, most importantly, contains a `POJOPropertiesCollector` to access everything relevant EXCEPT NOT Creator definitions!
+
+With that, the logic of `createBeanDeserializer()` is the same for all other `createXxxDeserializer()` methods (as explained above), with some additions. So:
+
+1. Check if a module provides custom deserializer (method `_findCustomBeanDeserializer()`): if so, apply `BeanDeserializerModifier`(s) (if any), return
+2. Is target type a `java.lang.Throwable`? If so, call `buildThrowableDeserializer()` instead, return
+3. For abstract types, try materialization (Mr Bean module, others); call `buildBeanDeserializer()` with materialized type
+4. Check for standard (JDK- or Jackson-provided) "POJO" types by call to `findStdDeserializer()`, if found, return
+5. Verify that we have valid POJO type (`isPotentialBeanType()`); if not, return `null`
+6. Validate safety aspects wrt polymorphic handling (`_validateSubType()`)
+7. If no implementation found yet and its valid case, call `buildBeanDeserializer()` for actual construction.
+
+### `BeanDeserializerFactory.buildBeanDeserializer()`
+
 
 -----
 
