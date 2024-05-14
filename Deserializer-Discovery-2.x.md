@@ -68,14 +68,7 @@ We will focus on the last case, in which general POJO (aka "Bean") deserializer 
 
 Actual `DeserializerFactory` used is `BeanDeserializerFactory`, which extends `BasicDeserializerFactory` (which implements `DeserializerFactory` except for `createBeanDeserializer()`).
 
-Here we will focus on `BeanDeserializerFactory.createBeanDeserializer()` implementation: it will
-
-1. Look for custom `JsonDeserializer` registration (by `Module`s) (which are registered as `Deserializers` implementation): if any registered, call `Deserializers.findBeanDeserializer()`
-2. If no custom deserializer found, and target type is `Throwable` (or subtype), call `buildThrowableDeserializer()` to construct specialized variant of `BeanDeserializer`
-3. Otherwise if target type is `abstract`, call `materializeAbstractType()` which may provide deserializer (typically by one of registered modules such as `MrBeanModule`)
-4. If no deserializer found yet, see if one of "standard" deserializers -- ones handling recognized JDK types (other than Enum/Array/Collection(Like)/Map(Like) types that are handled by different factory methods) -- and if so, construct one
-
-And ultimately if nothing is found, call actual `buildBeanDeserializer()` method with context, type and `BeanDescription`.
+Here we will focus on `BeanDeserializerFactory.createBeanDeserializer()` implementation: it will be covered later on in this document.
 
 ## Detailed call path for constructing `BeanDeserializer`
 
@@ -164,10 +157,10 @@ It uses all information contained in `[Basic]BeanDescription` to figure out exac
 
 With that, the logic of `createBeanDeserializer()` is the same for all other `createXxxDeserializer()` methods (as explained above), with some additions. So:
 
-1. Check if a module provides custom deserializer (method `_findCustomBeanDeserializer()`): if so, apply `BeanDeserializerModifier`(s) (if any), return
-2. Is target type a `java.lang.Throwable`? If so, call `buildThrowableDeserializer()` instead, return
-3. For abstract types, try materialization (Mr Bean module, others); call `buildBeanDeserializer()` with materialized type
-4. Check for standard (JDK- or Jackson-provided) "POJO" types by call to `findStdDeserializer()`, if found, return
+1. Check if a module provides custom deserializer (method `_findCustomBeanDeserializer()` which calls Modules registered deserializers via `Deserializers.findBeanDeserializer()`): if so, apply `BeanDeserializerModifier`(s) (if any), return
+2. If no custom deserializer found, and target type is `Throwable` (or subtype), call `buildThrowableDeserializer()` to construct specialized variant of `BeanDeserializer`
+3. Otherwise if target type is `abstract`, call `materializeAbstractType()` which may provide deserializer (typically by one of registered modules such as `MrBeanModule`)
+4. If no deserializer found yet, see if one of "standard" deserializers -- ones handling recognized JDK/Jackson types (other than Enum/Array/Collection(Like)/Map(Like) types that are handled by different factory methods) -- and if so, construct one
 5. Verify that we have valid POJO type (`isPotentialBeanType()`); if not, return `null`
 6. Validate safety aspects wrt polymorphic handling (`_validateSubType()`)
 7. If no implementation found yet and its valid case, call `buildBeanDeserializer()` for actual construction.
