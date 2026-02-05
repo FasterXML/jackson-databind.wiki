@@ -41,8 +41,13 @@ The most convenient method for using Jackson is to use Maven repositories and bu
 
 Note: designation in parenthesis indicates whether new patch releases may be issued for branch -- typically we try to keep 2 open branches.
 
-* [2.16.1](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.16.1/jackson-databind-2.16.1.jar) (Dec 2023) (closed branch)
-* [2.15.3](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.15.3/jackson-databind-2.15.3.jar) (Oct 2023) (closed branch)
+* [2.21.0](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.21.0/jackson-databind-2.21.0.jar) (Jan 2026) (open branch, LTS)
+* [2.20.2](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.20.2/jackson-databind-2.20.2.jar) (Jan 2026) (open branch)
+* [2.19.4](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.19.4/jackson-databind-2.19.4.jar) (Oct 2025) (closed branch)
+* [2.18.5](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.18.5/jackson-databind-2.18.5.jar) (Oct 2025) (open branch, LTS)
+* [2.17.3](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.17.3/jackson-databind-2.17.3.jar) (Nov 2024) (closed branch)
+* [2.16.2](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.16.2/jackson-databind-2.16.2.jar) (Mar 2024) (closed branch)
+* [2.15.4](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.15.4/jackson-databind-2.15.4.jar) (Feb 2024) (closed branch)
 * [2.14.3](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.14.3/jackson-databind-2.14.3.jar) (May 2023) (closed branch)
 * [2.13.5](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.13.5/jackson-databind-2.13.5.jar) (Jan 2023) (closed branch)
 * [2.12.7](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.12.7/jackson-databind-2.12.7.jar) (May 2022) (closed branch)
