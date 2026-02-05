@@ -37,10 +37,12 @@ The most convenient method for using Jackson is to use Maven repositories and bu
 
 ### Stable versions
 
+(DEPRECATED)
+
 Note: designation in parenthesis indicates whether new patch releases may be issued for branch -- typically we try to keep 2 open branches.
 
-* [2.16.1](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.16.1/jackson-databind-2.16.1.jar) (Dec 2023) (open branch)
-* [2.15.3](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.15.3/jackson-databind-2.15.3.jar) (Oct 2023) (open branch)
+* [2.16.1](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.16.1/jackson-databind-2.16.1.jar) (Dec 2023) (closed branch)
+* [2.15.3](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.15.3/jackson-databind-2.15.3.jar) (Oct 2023) (closed branch)
 * [2.14.3](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.14.3/jackson-databind-2.14.3.jar) (May 2023) (closed branch)
 * [2.13.5](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.13.5/jackson-databind-2.13.5.jar) (Jan 2023) (closed branch)
 * [2.12.7](https://repo1.maven.org/maven2/com/fasterxml/jackson/core/jackson-databind/2.12.7/jackson-databind-2.12.7.jar) (May 2022) (closed branch)
@@ -54,9 +56,11 @@ Note: designation in parenthesis indicates whether new patch releases may be iss
 Snapshots can be found from Sonatype Maven Snapshot repository:
 
 ```xml
-<snapshotRepository>
-  <id>sonatype-nexus-snapshots</id>
-  <name>Sonatype Nexus Snapshots</name>
-  <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-</snapshotRepository>
+  <repository>
+    <id>central-snapshots</id>
+    <name>Sonatype Central Portal (snapshots)</name>
+    <url>https://central.sonatype.com/repository/maven-snapshots</url>
+    <releases><enabled>false</enabled></releases>
+    <snapshots><enabled>true</enabled></snapshots>
+  </repository>
 ```
