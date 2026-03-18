@@ -6,7 +6,15 @@ All 2.x [releases](../../jackson/wiki/Jackson-Releases) are accessible via Maven
 
 ## Snapshots
 
-Snapshots can be found from Sonatype Maven Snapshot repository:
+Snapshots can be found from Sonatype Central Maven Snapshot repository:
+
+    <snapshotRepository>
+      <id>central-portal-snapshots</id>
+      <name>Central Portal Snapshots</name>
+      <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+    </snapshotRepository>
+
+Older snapshots can be found at:
 
     <snapshotRepository>
       <id>sonatype-nexus-snapshots</id>
